@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://binaryvision.linkpc.net/sitemap.xml
+Sitemap: https://kiran-public-school-web.pages.dev/sitemap.xml

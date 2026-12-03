@@ -26,22 +26,28 @@ Run `npm run typecheck` to check TypeScript without emitting files.
 
 ## Cloudflare Pages deployment
 
-This repository is connected to Cloudflare Pages at:
+Deploy this repository to Cloudflare Pages from GitHub:
 
 `https://github.com/painplays-s/kiran-public-school-web.git`
+
+Create the Pages project with the name `kiran-public-school-web` so the production URL is:
+
+`https://kiran-public-school-web.pages.dev`
 
 Use these settings:
 
 - Production branch: `main`
-- Framework preset: `Vite`
-- Install command: `npm ci`
+- Framework preset: `Vite` (or `React (Vite)` if listed)
 - Build command: `npm run build`
 - Build output directory: `dist`
-- Node.js version: `20`
-- Environment variables: none required
+- Root directory: leave blank
+- Environment variable: `NODE_VERSION=20` (recommended)
+- Install command: leave unset; Cloudflare installs dependencies automatically
 
-Clean URLs such as `/about` are handled by `public/_redirects`, which Cloudflare Pages copies into the build output. Do not upload the source folder directly to the static uploader; Cloudflare Pages must run the build from Git.
+If Cloudflare offers Workers Builds instead of Pages, choose `Continue to Pages`. Use Git integration rather than Direct Upload; a Direct Upload project cannot be switched to Git integration later.
+
+Clean URLs such as `/about` are handled by `public/_redirects`, which Cloudflare Pages copies into the build output.
 
 ## Domain
 
-Canonical URLs, the sitemap, and `robots.txt` use `https://binaryvision.linkpc.net`. If the production domain changes, update `SCHOOL_INFO.domain` in `src/data/site.ts` and the URLs in `public/sitemap.xml` and `public/robots.txt`, then push the change.
+Canonical URLs, the sitemap, and `robots.txt` use `https://kiran-public-school-web.pages.dev`. If the production domain changes, update `SCHOOL_INFO.domain` in `src/data/site.ts` and the URLs in `index.html`, `public/sitemap.xml`, and `public/robots.txt`, then push the change.

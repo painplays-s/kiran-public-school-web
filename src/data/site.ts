@@ -4,7 +4,7 @@ export const SCHOOL_INFO = {
   tagline: "Nurturing Curious Minds, Building Principled Leaders",
   affiliation: "Affiliated to CBSE, New Delhi • Affiliation No. 2730894",
   established: "1998",
-  domain: "https://binaryvision.linkpc.net",
+  domain: "https://kiran-public-school-web.pages.dev",
   phone: "Available on request",
   altPhone: "Admissions office",
   email: "Contact through the school office",
