@@ -46,7 +46,7 @@ Use these settings:
 
 If Cloudflare offers Workers Builds instead of Pages, choose `Continue to Pages`. Use Git integration rather than Direct Upload; a Direct Upload project cannot be switched to Git integration later.
 
-Clean URLs such as `/about` are handled by `public/_redirects`, which Cloudflare Pages copies into the build output.
+The repository includes a minimal `wrangler.toml` that sets `pages_build_output_dir` to `./dist`. Clean URLs such as `/about` are handled by `public/_redirects`, which Cloudflare Pages copies into the build output.
 
 ## Domain
 
