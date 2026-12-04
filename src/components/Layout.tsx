@@ -87,15 +87,7 @@ export const Navbar = ({ currentRoute }: NavbarProps) => {
             })}
           </nav>
 
-          <div className="hidden lg:flex items-center gap-3">
-            <RouteLink
-              to="/admissions"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow-sm transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
-            >
-              Apply Now
-              <ArrowRight className="w-4 h-4" />
-            </RouteLink>
-          </div>
+
 
           <div className="flex lg:hidden items-center gap-2">
             <button
@@ -134,15 +126,7 @@ export const Navbar = ({ currentRoute }: NavbarProps) => {
               );
             })}
           </nav>
-          <div className="mt-4 pt-4 border-t border-slate-100 flex flex-col gap-2.5">
-            <RouteLink
-              to="/admissions"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full py-3 rounded-xl bg-amber-600 text-white font-bold text-sm shadow-sm text-center cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
-            >
-              Apply Now ({SCHOOL_INFO.academicYear})
-            </RouteLink>
-          </div>
+
         </div>
       )}
     </header>

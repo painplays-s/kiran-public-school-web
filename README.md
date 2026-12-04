@@ -41,12 +41,22 @@ Use these settings:
 - Build command: `npm run build`
 - Build output directory: `dist`
 - Root directory: leave blank
-- Environment variable: `NODE_VERSION=20` (recommended)
+- Environment variables: none; `.nvmrc` pins Node.js 20
 - Install command: leave unset; Cloudflare installs dependencies automatically
 
 If Cloudflare offers Workers Builds instead of Pages, choose `Continue to Pages`. Use Git integration rather than Direct Upload; a Direct Upload project cannot be switched to Git integration later.
 
-The repository includes a minimal `wrangler.toml` that sets `pages_build_output_dir` to `./dist`. Clean URLs such as `/about` are handled by `public/_redirects`, which Cloudflare Pages copies into the build output.
+The repository includes a minimal `wrangler.toml` that sets `pages_build_output_dir` to `./dist`. Pages serves `index.html` for unmatched routes using its built-in SPA fallback. `public/_redirects` currently contains `/* /index.html 200`, which Cloudflare ignores as an infinite loop; removing that file is pending cleanup.
+
+## Current deployment status
+
+Last updated: 2026-12-03
+
+- Live Pages URL: `https://kiran-public-school-web.pages.dev`
+- GitHub `main`: `1570d3a`
+- Pages build and deployment: passing
+- Verified: `/`, `/about`, `/admissions`, `/sitemap.xml`, `/robots.txt`, CSS, JS, favicon, and OG image return `200`
+- Canonical/SEO use the Pages URL
 
 ## Domain
 
