@@ -225,7 +225,10 @@ export const Footer = () => (
       <div className="mt-12 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-x-8 gap-y-2 text-center text-xs text-slate-500">
         <p>© {new Date().getFullYear()} {SCHOOL_INFO.name}. All rights reserved.</p>
         <p>{SCHOOL_INFO.affiliation}</p>
-        <p>Created and maintained by Somendra Sarkar</p>
+        <div className="w-full flex flex-col items-center justify-center text-center gap-1">
+          <p className="text-center">Created and maintained by Somendra Sarkar</p>
+          <p className="text-center">Contact: 9365042121</p>
+        </div>
       </div>
     </div>
   </footer>
