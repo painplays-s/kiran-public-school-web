@@ -60,16 +60,46 @@ async function downloadCircularPdf(notice: NoticeItem) {
   y += 28;
 
   doc.setTextColor(30, 41, 59);
+  doc.setFont('helvetica', 'normal');
   doc.setFontSize(12);
-  const bodyLines = doc.splitTextToSize(notice.body, contentWidth);
   const lineHeight = 18;
-  bodyLines.forEach((line: string) => {
-    if (y > pageHeight - 110) {
-      doc.addPage();
-      y = margin;
+  const paragraphs = notice.body.split(/\r?\n/);
+
+  paragraphs.forEach((paragraph, pIndex) => {
+    const trimmed = paragraph.trim();
+    if (!trimmed) {
+      y += lineHeight * 0.6;
+      return;
     }
-    doc.text(line, margin, y);
-    y += lineHeight;
+    const lines = doc.splitTextToSize(trimmed, contentWidth) as string[];
+    lines.forEach((line, lineIndex) => {
+      if (y > pageHeight - 110) {
+        doc.addPage();
+        y = margin;
+        doc.setTextColor(30, 41, 59);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(12);
+      }
+      const isLastLine = lineIndex === lines.length - 1;
+      if (isLastLine) {
+        doc.text(line, margin, y);
+      } else {
+        const words = line.trim().split(/\s+/);
+        if (words.length <= 1) {
+          doc.text(line, margin, y);
+        } else {
+          const wordsWidth = words.reduce((sum, word) => sum + doc.getTextWidth(word), 0);
+          const gap = (contentWidth - wordsWidth) / (words.length - 1);
+          let x = margin;
+          words.forEach((word, wordIndex) => {
+            doc.text(word, x, y);
+            if (wordIndex < words.length - 1) x += doc.getTextWidth(word) + gap;
+          });
+        }
+      }
+      y += lineHeight;
+    });
+    if (pIndex < paragraphs.length - 1) y += lineHeight * 0.3;
   });
 
   if (y > pageHeight - 90) {
