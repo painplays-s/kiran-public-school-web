@@ -6,6 +6,92 @@ import { NOTICES_DATA, NoticeItem } from '../data/notices';
 
 const categories = ['All', 'Admissions', 'Exams', 'Events', 'Holidays'];
 
+async function downloadCircularPdf(notice: NoticeItem) {
+  const { jsPDF } = await import('jspdf');
+  const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+  const margin = 48;
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const pageHeight = doc.internal.pageSize.getHeight();
+  const contentWidth = pageWidth - margin * 2;
+  const issuedDate = new Date(notice.date).toLocaleDateString('en-IN', {
+    day: '2-digit',
+    month: 'long',
+    year: 'numeric'
+  });
+
+  doc.setFillColor(15, 23, 42);
+  doc.rect(0, 0, pageWidth, 96, 'F');
+  doc.setFillColor(245, 158, 11);
+  doc.rect(0, 96, pageWidth, 4, 'F');
+
+  doc.setTextColor(255, 255, 255);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(22);
+  doc.text(SCHOOL_INFO.name, margin, 42);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(10);
+  doc.text(SCHOOL_INFO.affiliation, margin, 60);
+  doc.text(`${SCHOOL_INFO.address} | ${SCHOOL_INFO.officeHours}`, margin, 75);
+
+  let y = 136;
+  doc.setTextColor(30, 41, 59);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(10);
+  doc.text('OFFICIAL CIRCULAR', margin, y);
+  doc.setFont('helvetica', 'normal');
+  doc.text(notice.id, pageWidth - margin, y, { align: 'right' });
+
+  y += 24;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(18);
+  const titleLines = doc.splitTextToSize(notice.title, contentWidth);
+  doc.text(titleLines, margin, y);
+  y += titleLines.length * 22 + 8;
+
+  doc.setDrawColor(203, 213, 225);
+  doc.line(margin, y, pageWidth - margin, y);
+  y += 20;
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(11);
+  doc.setTextColor(71, 85, 105);
+  doc.text(`Date: ${issuedDate}`, margin, y);
+  doc.text(`Category: ${notice.category}`, pageWidth - margin, y, { align: 'right' });
+  y += 28;
+
+  doc.setTextColor(30, 41, 59);
+  doc.setFontSize(12);
+  const bodyLines = doc.splitTextToSize(notice.body, contentWidth);
+  const lineHeight = 18;
+  bodyLines.forEach((line: string) => {
+    if (y > pageHeight - 110) {
+      doc.addPage();
+      y = margin;
+    }
+    doc.text(line, margin, y);
+    y += lineHeight;
+  });
+
+  if (y > pageHeight - 90) {
+    doc.addPage();
+    y = margin;
+  }
+
+  y = Math.max(y + 18, pageHeight - 82);
+  doc.setDrawColor(203, 213, 225);
+  doc.line(margin, y, pageWidth - margin, y);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11);
+  doc.text(`Sd/- Principal`, pageWidth - margin, y + 24, { align: 'right' });
+  doc.setFont('helvetica', 'normal');
+  doc.text(SCHOOL_INFO.shortName, pageWidth - margin, y + 40, { align: 'right' });
+  doc.setFontSize(9);
+  doc.setTextColor(100, 116, 139);
+  doc.text(`Generated from ${SCHOOL_INFO.domain}`, margin, pageHeight - 32);
+
+  doc.save(`${notice.id}.pdf`);
+}
+
 export default function NoticesPage() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -133,11 +219,11 @@ export default function NoticesPage() {
             <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
               <span className="text-xs text-slate-500 font-semibold">Sd/- Principal, {SCHOOL_INFO.shortName}</span>
               <button
-                onClick={() => window.print()}
+                onClick={() => downloadCircularPdf(activeCircular)}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
               >
                 <Printer className="w-4 h-4" />
-                Print / Save PDF
+                Download PDF
               </button>
             </div>
           </div>
