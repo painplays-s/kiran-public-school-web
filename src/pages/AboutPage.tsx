@@ -51,9 +51,12 @@ export default function AboutPage() {
           <p className="text-blue-100 text-sm sm:text-base leading-relaxed mt-4">{PRINCIPAL_MESSAGE.quote}</p>
           <p className="text-blue-100 text-sm sm:text-base leading-relaxed mt-3">{PRINCIPAL_MESSAGE.response}</p>
           <div className="mt-6 flex items-center gap-3">
-            <div className="w-12 h-12 rounded-full bg-amber-400 text-slate-950 font-bold flex items-center justify-center text-base">
-              {PRINCIPAL_MESSAGE.initials}
-            </div>
+            <img
+              src={PRINCIPAL_MESSAGE.image}
+              alt={PRINCIPAL_MESSAGE.name}
+              className="w-12 h-12 rounded-full object-cover border border-amber-300/40 bg-slate-100"
+              loading="lazy"
+            />
             <div>
               <p className="font-bold text-white text-sm">{PRINCIPAL_MESSAGE.name}</p>
               <p className="text-xs text-blue-200">{PRINCIPAL_MESSAGE.credential}</p>

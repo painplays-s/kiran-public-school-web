@@ -2,8 +2,8 @@ export const PRINCIPAL_MESSAGE = {
   quote: "At Kiran Public School, we believe every child carries unique intellectual and creative potential. Our NEP 2020-aligned pedagogy blends conceptual clarity with experiential laboratory work, arts, and sportsmanship.",
   response: "We partner closely with parents to ensure every student graduates not only with strong board results, but with empathy, resilience, and leadership readiness.",
   name: "Dr. Ananya Sharma, Ph.D., M.Ed.",
-  credential: "Principal • National Teachers’ Awardee",
-  initials: "AS"
+  credential: "Principal - National Teachers' Awardee",
+  image: "/images/principal-placeholder.svg"
 };
 
 import type { LucideIcon } from 'lucide-react';

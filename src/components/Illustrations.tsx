@@ -1,5 +1,3 @@
-import { GalleryItem } from '../data/gallery';
-
 export const CampusHeroIllustration = () => (
   <svg
     viewBox="0 0 640 460"
@@ -128,32 +126,5 @@ export const CampusHeroIllustration = () => (
         Smart Campus • Holistic Excellence
       </text>
     </g>
-  </svg>
-);
-
-export const GalleryArtwork = ({ item }: { item: GalleryItem }) => (
-  <svg
-    viewBox="0 0 480 300"
-    className="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-105"
-    role="img"
-    aria-label={item.title}
-  >
-    <defs>
-      <linearGradient id={`galGrad-${item.id}`} x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stopColor={item.accent} />
-        <stop offset="100%" stopColor={item.secondary} />
-      </linearGradient>
-    </defs>
-    <rect width="480" height="300" fill={`url(#galGrad-${item.id})`} />
-    <circle cx="400" cy="60" r="95" fill="#FFFFFF" opacity="0.08" />
-    <circle cx="80" cy="250" r="110" fill="#FFFFFF" opacity="0.07" />
-    <rect x="44" y="54" width="392" height="192" rx="16" fill="#FFFFFF" opacity="0.12" stroke="#FFFFFF" strokeOpacity="0.25" />
-    <rect x="74" y="88" width="120" height="12" rx="6" fill="#FDE68A" />
-    <rect x="74" y="114" width="260" height="18" rx="6" fill="#FFFFFF" opacity="0.9" />
-    <rect x="74" y="142" width="210" height="12" rx="6" fill="#FFFFFF" opacity="0.65" />
-    <rect x="74" y="182" width="110" height="32" rx="8" fill="#0F172A" opacity="0.55" />
-    <text x="92" y="202" fill="#FFFFFF" fontSize="11" fontWeight="600" fontFamily="sans-serif">
-      {item.tag}
-    </text>
   </svg>
 );

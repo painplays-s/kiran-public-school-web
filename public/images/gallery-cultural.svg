@@ -1,0 +1,7 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fce7f3"/><stop offset="100%" stop-color="#f472b6"/></linearGradient></defs>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <path d="M250 560 L600 220 L950 560 Z" fill="#9d174d" fill-opacity="0.15"/>
+  <circle cx="600" cy="360" r="90" fill="#ffffff" fill-opacity="0.35"/>
+  <text x="600" y="700" font-family="Arial,sans-serif" font-size="52" fill="#9d174d" text-anchor="middle" font-weight="700">Cultural Event Photo</text>
+</svg>

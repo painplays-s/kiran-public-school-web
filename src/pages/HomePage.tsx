@@ -74,9 +74,12 @@ export default function HomePage() {
               </p>
               <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-200">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-full bg-blue-900 text-white font-bold flex items-center justify-center text-base">
-                    {PRINCIPAL_MESSAGE.initials}
-                  </div>
+                  <img
+                    src={PRINCIPAL_MESSAGE.image}
+                    alt={PRINCIPAL_MESSAGE.name}
+                    className="w-12 h-12 rounded-full object-cover border border-slate-200 bg-slate-100"
+                    loading="lazy"
+                  />
                   <div>
                     <p className="font-bold text-slate-900 text-sm">{PRINCIPAL_MESSAGE.name}</p>
                     <p className="text-xs text-slate-500">{PRINCIPAL_MESSAGE.credential}</p>
