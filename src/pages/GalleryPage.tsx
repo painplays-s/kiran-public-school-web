@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Award, GraduationCap, UserRound } from 'lucide-react';
 import Modal from '../components/Modal';
-import { FACULTY_MEMBERS, GALLERY_ITEMS, GalleryItem, HSLC_TOPPERS } from '../data/gallery';
+import { useSiteData } from '../context/SiteDataContext';
+import type { GalleryItem } from '../types';
 
 const RANK_STYLES: Record<number, { label: string; badge: string; ring: string; icon: string }> = {
   1: { label: '1st', badge: 'bg-amber-100 text-amber-800 border-amber-200', ring: 'ring-amber-200', icon: 'text-amber-600' },
@@ -10,11 +11,13 @@ const RANK_STYLES: Record<number, { label: string; badge: string; ring: string; 
 };
 
 export default function GalleryPage() {
+  const { data } = useSiteData();
+  const { galleryItems, facultyMembers, hslcToppers } = data;
   const [filter, setFilter] = useState('All');
   const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null);
 
-  const categories = ['All', 'Campus', 'Labs', 'Sports', 'Cultural Events', 'Faculties', 'HSLC Toppers'];
-  const visibleItems = filter === 'All' ? GALLERY_ITEMS : GALLERY_ITEMS.filter((i) => i.category === filter);
+  const categories = ['All', ...data.galleryCategories, 'Faculties', 'HSLC Toppers'];
+  const visibleItems = filter === 'All' ? galleryItems : galleryItems.filter((i) => i.category === filter);
   const isGalleryView = filter !== 'Faculties' && filter !== 'HSLC Toppers';
 
   return (
@@ -90,7 +93,7 @@ export default function GalleryPage() {
               <p className="text-sm text-slate-600 mt-1">Meet the dedicated educators guiding our students.</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {FACULTY_MEMBERS.map((member) => (
+              {facultyMembers.map((member) => (
                 <article key={member.id} className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs hover:shadow-md transition">
                   <div className="aspect-video bg-slate-100">
                     <img
@@ -123,7 +126,7 @@ export default function GalleryPage() {
               <p className="text-sm text-slate-600 mt-1">Celebrating our top performers (1st, 2nd, and 3rd).</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {HSLC_TOPPERS.map((topper) => {
+              {hslcToppers.map((topper) => {
                 const style = RANK_STYLES[topper.rank];
                 return (
                   <article key={topper.id} className={`bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs ring-1 ${style.ring}`}>
@@ -159,7 +162,7 @@ export default function GalleryPage() {
                 );
               })}
             </div>
-            <p className="text-xs text-slate-500">Note: Names, marks, and photos are placeholders. Update them in <code className="px-1 py-0.5 rounded bg-slate-100">src/data/gallery.ts</code> and replace images in <code className="px-1 py-0.5 rounded bg-slate-100">public/images/</code>.</p>
+            <p className="text-xs text-slate-500">Toppers are managed by the school administration.</p>
           </div>
         )}
       </div>

@@ -1,0 +1,200 @@
+-- Kiran Public School — initial schema (MySQL 8, utf8mb4)
+-- Safe to run multiple times (CREATE TABLE IF NOT EXISTS).
+
+SET NAMES utf8mb4;
+
+CREATE TABLE IF NOT EXISTS school_info (
+  id            INT UNSIGNED NOT NULL DEFAULT 1 PRIMARY KEY,
+  name          VARCHAR(160) NOT NULL DEFAULT '',
+  short_name    VARCHAR(120) NOT NULL DEFAULT '',
+  tagline       VARCHAR(255) NOT NULL DEFAULT '',
+  affiliation   VARCHAR(255) NOT NULL DEFAULT '',
+  established   VARCHAR(16)  NOT NULL DEFAULT '',
+  domain        VARCHAR(255) NOT NULL DEFAULT '',
+  phone         VARCHAR(120) NOT NULL DEFAULT '',
+  alt_phone     VARCHAR(120) NOT NULL DEFAULT '',
+  email         VARCHAR(190) NOT NULL DEFAULT '',
+  address       VARCHAR(500) NOT NULL DEFAULT '',
+  office_hours  VARCHAR(255) NOT NULL DEFAULT '',
+  academic_year VARCHAR(40)  NOT NULL DEFAULT '',
+  updated_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS seo_pages (
+  id          INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  route       VARCHAR(160) NOT NULL,
+  title       VARCHAR(255) NOT NULL DEFAULT '',
+  description TEXT,
+  keywords    TEXT,
+  og_type     VARCHAR(40)  NOT NULL DEFAULT 'website',
+  robots      VARCHAR(60)  NOT NULL DEFAULT 'index, follow',
+  created_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_seo_route (route)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS principal_message (
+  id         TINYINT UNSIGNED NOT NULL DEFAULT 1 PRIMARY KEY,
+  quote      TEXT,
+  response   TEXT,
+  name       VARCHAR(160) NOT NULL DEFAULT '',
+  credential VARCHAR(160) NOT NULL DEFAULT '',
+  image      VARCHAR(500) NOT NULL DEFAULT '',
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS campus_pillars (
+  id            INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  icon          VARCHAR(40)  NOT NULL DEFAULT 'GraduationCap',
+  title         VARCHAR(160) NOT NULL DEFAULT '',
+  description   TEXT,
+  display_order INT NOT NULL DEFAULT 0,
+  is_active     TINYINT(1) NOT NULL DEFAULT 1,
+  created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS home_stats (
+  id            INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  value         VARCHAR(60)  NOT NULL DEFAULT '',
+  label         VARCHAR(160) NOT NULL DEFAULT '',
+  display_order INT NOT NULL DEFAULT 0,
+  is_active     TINYINT(1) NOT NULL DEFAULT 1,
+  created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS notice_categories (
+  id            INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  name          VARCHAR(80) NOT NULL,
+  slug          VARCHAR(80) NOT NULL,
+  display_order INT NOT NULL DEFAULT 0,
+  is_active     TINYINT(1) NOT NULL DEFAULT 1,
+  created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_notice_cat_name (name),
+  UNIQUE KEY uq_notice_cat_slug (slug)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS notices (
+  id             INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  notice_code    VARCHAR(60) NOT NULL,
+  title          VARCHAR(255) NOT NULL DEFAULT '',
+  category       VARCHAR(80)  NOT NULL DEFAULT '',
+  notice_date    DATE NULL,
+  is_new         TINYINT(1) NOT NULL DEFAULT 0,
+  is_pinned      TINYINT(1) NOT NULL DEFAULT 0,
+  summary        TEXT,
+  body           MEDIUMTEXT,
+  attachment_url VARCHAR(500) NULL,
+  display_order  INT NOT NULL DEFAULT 0,
+  is_active      TINYINT(1) NOT NULL DEFAULT 1,
+  created_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_notice_code (notice_code),
+  KEY idx_notice_date (notice_date)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS gallery_categories (
+  id            INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  name          VARCHAR(80) NOT NULL,
+  slug          VARCHAR(80) NOT NULL,
+  display_order INT NOT NULL DEFAULT 0,
+  is_active     TINYINT(1) NOT NULL DEFAULT 1,
+  created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_gallery_cat_name (name),
+  UNIQUE KEY uq_gallery_cat_slug (slug)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS gallery_items (
+  id            INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  title         VARCHAR(200) NOT NULL DEFAULT '',
+  category      VARCHAR(80)  NOT NULL DEFAULT '',
+  caption       TEXT,
+  image_url     VARCHAR(500) NOT NULL DEFAULT '',
+  tag           VARCHAR(120) NOT NULL DEFAULT '',
+  display_order INT NOT NULL DEFAULT 0,
+  is_active     TINYINT(1) NOT NULL DEFAULT 1,
+  created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS faculty_members (
+  id            INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  name          VARCHAR(160) NOT NULL DEFAULT '',
+  designation   VARCHAR(160) NOT NULL DEFAULT '',
+  department    VARCHAR(200) NOT NULL DEFAULT '',
+  image_url     VARCHAR(500) NOT NULL DEFAULT '',
+  note          TEXT,
+  display_order INT NOT NULL DEFAULT 0,
+  is_active     TINYINT(1) NOT NULL DEFAULT 1,
+  created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS hslc_toppers (
+  id            INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  rank_no       TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  name          VARCHAR(160) NOT NULL DEFAULT '',
+  class_name    VARCHAR(80)  NOT NULL DEFAULT '',
+  percentage    VARCHAR(20)  NOT NULL DEFAULT '',
+  year          VARCHAR(16)  NOT NULL DEFAULT '',
+  image_url     VARCHAR(500) NOT NULL DEFAULT '',
+  display_order INT NOT NULL DEFAULT 0,
+  is_active     TINYINT(1) NOT NULL DEFAULT 1,
+  created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS admission_steps (
+  id            INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  step_no       VARCHAR(10)  NOT NULL DEFAULT '',
+  title         VARCHAR(160) NOT NULL DEFAULT '',
+  description   TEXT,
+  display_order INT NOT NULL DEFAULT 0,
+  is_active     TINYINT(1) NOT NULL DEFAULT 1,
+  created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS fee_structure (
+  id                INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  grade             VARCHAR(160) NOT NULL DEFAULT '',
+  registration      VARCHAR(40)  NOT NULL DEFAULT '',
+  admission_fee     VARCHAR(40)  NOT NULL DEFAULT '',
+  quarterly_tuition VARCHAR(40)  NOT NULL DEFAULT '',
+  annual_charges    VARCHAR(40)  NOT NULL DEFAULT '',
+  display_order     INT NOT NULL DEFAULT 0,
+  is_active         TINYINT(1) NOT NULL DEFAULT 1,
+  created_at        TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at        TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS admission_enquiries (
+  id              INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  student_name    VARCHAR(160) NOT NULL,
+  father_name     VARCHAR(160) NOT NULL,
+  mother_name     VARCHAR(160) NOT NULL,
+  email           VARCHAR(190) NOT NULL,
+  contact_no      VARCHAR(15)  NOT NULL,
+  admission_class VARCHAR(60)  NOT NULL,
+  present_address VARCHAR(500) NOT NULL,
+  previous_school VARCHAR(500) NULL,
+  status          ENUM('new','contacted','closed') NOT NULL DEFAULT 'new',
+  source_ip       VARCHAR(45) NULL,
+  created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY idx_enq_status (status),
+  KEY idx_enq_created (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS media_assets (
+  id         INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  filename   VARCHAR(255) NOT NULL,
+  url        VARCHAR(500) NOT NULL,
+  mime       VARCHAR(120) NOT NULL DEFAULT '',
+  size_bytes INT UNSIGNED NOT NULL DEFAULT 0,
+  alt_text   VARCHAR(255) NOT NULL DEFAULT '',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

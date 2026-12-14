@@ -1,11 +1,13 @@
 import { Award, ArrowRight, Bell } from 'lucide-react';
 import RouteLink from '../components/RouteLink';
-import { SCHOOL_INFO } from '../data/site';
-import { NOTICES_DATA } from '../data/notices';
-import { CAMPUS_PILLARS, HOME_STATS, PRINCIPAL_MESSAGE } from '../data/home';
+import { useSiteData } from '../context/SiteDataContext';
+import { getIcon } from '../lib/icons';
 import { CampusHeroIllustration } from '../components/Illustrations';
 
 export default function HomePage() {
+  const { data } = useSiteData();
+  const { schoolInfo, notices, campusPillars, homeStats, principal } = data;
+
   return (
     <div>
       <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50 pt-10 pb-16 lg:py-20 border-b border-slate-200/70">
@@ -14,7 +16,7 @@ export default function HomePage() {
             <div className="lg:col-span-6 space-y-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-900 text-xs font-bold">
                 <Award className="w-4 h-4 text-amber-600" />
-                <span>{SCHOOL_INFO.affiliation}</span>
+                <span>{schoolInfo.affiliation}</span>
               </div>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
                 Inspiring Academic Excellence &{' '}
@@ -23,14 +25,21 @@ export default function HomePage() {
                 </span>
               </h1>
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-                From foundational early learning to Senior Secondary STEM, Commerce, and Humanities, {SCHOOL_INFO.name} prepares confident, compassionate global citizens.
+                From foundational early learning to Senior Secondary STEM, Commerce, and Humanities, {schoolInfo.name} prepares confident, compassionate global citizens.
               </p>
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <RouteLink
                   to="/admissions"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-blue-900 hover:bg-blue-950 text-white font-bold text-sm shadow-md transition cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-900 focus-visible:ring-offset-2"
                 >
-                  Admissions {SCHOOL_INFO.academicYear}
+                  Admissions {schoolInfo.academicYear}
+                  <ArrowRight className="w-4 h-4" />
+                </RouteLink>
+                <RouteLink
+                  to="/contact#enquiry"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-md transition cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
+                >
+                  Admission Enquiry
                   <ArrowRight className="w-4 h-4" />
                 </RouteLink>
                 <RouteLink
@@ -41,7 +50,7 @@ export default function HomePage() {
                 </RouteLink>
               </div>
               <div className="pt-4 grid grid-cols-3 gap-4 border-t border-slate-200/80">
-                {HOME_STATS.map((stat, i) => (
+                {homeStats.map((stat, i) => (
                   <div key={i}>
                     <p className="text-2xl font-extrabold text-slate-900">{stat.value}</p>
                     <p className="text-xs text-slate-500 font-medium">{stat.label}</p>
@@ -67,22 +76,22 @@ export default function HomePage() {
                 Education That Awakens Curiosity & Purpose
               </h2>
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
-                {PRINCIPAL_MESSAGE.quote}
+                {principal.quote}
               </p>
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
-                {PRINCIPAL_MESSAGE.response}
+                {principal.response}
               </p>
               <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-200">
                 <div className="flex items-center gap-3">
                   <img
-                    src={PRINCIPAL_MESSAGE.image}
-                    alt={PRINCIPAL_MESSAGE.name}
+                    src={principal.image}
+                    alt={principal.name}
                     className="w-12 h-12 rounded-full object-cover border border-slate-200 bg-slate-100"
                     loading="lazy"
                   />
                   <div>
-                    <p className="font-bold text-slate-900 text-sm">{PRINCIPAL_MESSAGE.name}</p>
-                    <p className="text-xs text-slate-500">{PRINCIPAL_MESSAGE.credential}</p>
+                    <p className="font-bold text-slate-900 text-sm">{principal.name}</p>
+                    <p className="text-xs text-slate-500">{principal.credential}</p>
                   </div>
                 </div>
                 <RouteLink
@@ -109,7 +118,7 @@ export default function HomePage() {
                 </RouteLink>
               </div>
               <div className="space-y-3.5">
-                {NOTICES_DATA.slice(0, 3).map((notice) => (
+                {notices.slice(0, 3).map((notice) => (
                   <RouteLink
                     key={notice.id}
                     to="/notices"
@@ -143,18 +152,21 @@ export default function HomePage() {
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {CAMPUS_PILLARS.map((pillar, i) => (
-              <div
-                key={i}
-                className="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-md transition"
-              >
-                <div className="w-11 h-11 rounded-xl bg-blue-50 text-blue-900 flex items-center justify-center mb-4">
-                  <pillar.icon className="w-5 h-5" />
+            {campusPillars.map((pillar, i) => {
+              const Icon = getIcon(pillar.icon);
+              return (
+                <div
+                  key={i}
+                  className="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-md transition"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-blue-50 text-blue-900 flex items-center justify-center mb-4">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-bold text-slate-900 text-base mb-2">{pillar.title}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">{pillar.desc}</p>
                 </div>
-                <h3 className="font-bold text-slate-900 text-base mb-2">{pillar.title}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{pillar.desc}</p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

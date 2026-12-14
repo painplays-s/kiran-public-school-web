@@ -1,63 +1,137 @@
 # Kiran Public School Website
 
-React + TypeScript + Vite site for Kiran Public School.
+Full-stack website for Kiran Public School (Mirza) — a React + TypeScript + Vite
+single-page app served by an Express API with a MySQL database and a private
+admin CMS.
+
+- Public site: `https://kpsmirza.in`
+- Admin console: `https://kpsmirza.in/admincms` (not linked anywhere public)
+
+## Stack
+
+| Layer     | Technology                                        |
+| --------- | ------------------------------------------------- |
+| Frontend  | React 18, TypeScript, Vite 8, Tailwind CSS 4      |
+| Routing   | react-router-dom                                  |
+| Server    | Node.js 22, Express 4                             |
+| Database  | MySQL 8 (`mysql2`)                                |
+| Auth      | Single admin account + bcrypt + JWT httpOnly cookie |
+| Uploads   | multer (images/PDF) served from `/uploads`        |
+
+## Requirements
+
+- Node.js 22.x (see `.nvmrc`)
+- MySQL 8 (local or Hostinger)
 
 ## Local development
 
-Requires Node.js 20 or newer.
+1. Install dependencies:
 
-```bash
-npm ci
-npm run dev
-```
+   ```bash
+   npm ci
+   ```
 
-The development server runs at `http://localhost:5173`.
+2. Create `.env` from the template and fill in your database credentials plus an
+   admin password hash:
 
-## Production build
+   ```bash
+   cp .env.example .env
+   npm run hash:password "YourStrongPassword"
+   ```
 
-```bash
-npm run build
-npm run preview
-```
+   Paste the printed bcrypt hash into `ADMIN_PASSWORD_HASH`.
 
-The build is written to `dist/`. The preview server runs at `http://localhost:4173`.
+3. Create the schema and seed the initial content:
 
-Run `npm run typecheck` to check TypeScript without emitting files.
+   ```bash
+   npm run db:migrate
+   npm run db:seed
+   ```
 
-## Cloudflare Pages deployment
+4. Run the Vite dev server and the API together:
 
-Deploy this repository to Cloudflare Pages from GitHub:
+   ```bash
+   npm run dev:full
+   ```
 
-`https://github.com/painplays-s/kiran-public-school-web.git`
+   - Public site: `http://localhost:5173`
+   - API: `http://localhost:3000` (Vite proxies `/api` and `/uploads`)
+   - Admin: `http://localhost:5173/admincms`
 
-Create the Pages project with the name `kiran-public-school-web` so the production URL is:
+## Scripts
 
-`https://kiran-public-school-web.pages.dev`
+| Script                | Purpose                                          |
+| --------------------- | ------------------------------------------------ |
+| `npm run dev`         | Vite dev server only                             |
+| `npm run dev:server`  | Express API with `--watch`                       |
+| `npm run dev:full`    | Both frontend and API concurrently               |
+| `npm run build`       | Type-check and build the SPA into `dist/`        |
+| `npm start`           | Start Express (serves API + `dist` + uploads)    |
+| `npm run typecheck`   | TypeScript check without emitting                |
+| `npm run db:migrate`  | Apply `server/sql/001_init.sql`                  |
+| `npm run db:seed`     | Seed initial content (idempotent)                |
+| `npm run hash:password` | Print a bcrypt hash for `ADMIN_PASSWORD_HASH`  |
 
-Use these settings:
+## Admin console
 
-- Production branch: `main`
-- Framework preset: `Vite` (or `React (Vite)` if listed)
-- Build command: `npm run build`
-- Build output directory: `dist`
-- Root directory: leave blank
-- Environment variables: none; `.nvmrc` pins Node.js 20
-- Install command: leave unset; Cloudflare installs dependencies automatically
+- URL: `/admincms` (login at `/admincms/login`)
+- Credentials come from `ADMIN_USERNAME` + `ADMIN_PASSWORD_HASH`
+  (or plaintext `ADMIN_PASSWORD` for local development only). To change the
+  password, regenerate the hash, update the environment, and redeploy.
+- Sessions use a signed JWT in an httpOnly `kps_admin` cookie (7 days).
+- The console is excluded from `robots.txt` and the sitemap, and both the admin
+  pages and server responses send `noindex` directives. The password is the real
+  protection — the hidden path is only an extra layer.
 
-If Cloudflare offers Workers Builds instead of Pages, choose `Continue to Pages`. Use Git integration rather than Direct Upload; a Direct Upload project cannot be switched to Git integration later.
+Content managed from the console: notices, gallery, faculty, HSLC toppers,
+campus pillars, home stats, admission steps, fee structure, notice/gallery
+categories, school info, principal's message, SEO pages, media library, and
+admission enquiries.
 
-The repository includes a minimal `wrangler.toml` that sets `pages_build_output_dir` to `./dist`. Pages serves `index.html` for unmatched routes using its built-in SPA fallback. `public/_redirects` currently contains `/* /index.html 200`, which Cloudflare ignores as an infinite loop; removing that file is pending cleanup.
+## Admission enquiries
 
-## Current deployment status
+The public form posts to `POST /api/enquiries` (rate-limited, validated with Zod,
+honeypot field included). Enquiries are stored in the database and shown in the
+admin console under **Enquiries**; they are not emailed. Update each enquiry's
+status (`new`, `contacted`, `closed`) from the detail drawer.
 
-Last updated: 2026-12-03
+## Uploads
 
-- Live Pages URL: `https://kiran-public-school-web.pages.dev`
-- GitHub `main`: `1570d3a`
-- Pages build and deployment: passing
-- Verified: `/`, `/about`, `/admissions`, `/sitemap.xml`, `/robots.txt`, CSS, JS, favicon, and OG image return `200`
-- Canonical/SEO use the Pages URL
+Files are uploaded through the admin media library / content forms, stored on
+disk, and recorded in `media_assets`. Set `UPLOAD_DIR` to an absolute path
+**outside** the release folder so images survive redeploys. Maximum file size is
+8 MB; allowed types are JPEG, PNG, WebP, GIF, SVG, and PDF.
 
-## Domain
+## Deploying on Hostinger (Node.js Web App)
 
-Canonical URLs, the sitemap, and `robots.txt` use `https://kiran-public-school-web.pages.dev`. If the production domain changes, update `SCHOOL_INFO.domain` in `src/data/site.ts` and the URLs in `index.html`, `public/sitemap.xml`, and `public/robots.txt`, then push the change.
+1. In hPanel, remove any existing website bound to `kpsmirza.in` (already done),
+   then create a **Web App** from this GitHub repository.
+2. Settings:
+   - Runtime: **Node.js 22.x**, application type **Express**
+   - Entry file: `server/index.js`
+   - Install command: `npm install`
+   - Build command: `npm install --include=dev && npm run build`
+   - Start command: `npm start`
+3. Add the environment variables from `.env.example` (database, admin, JWT,
+   `SITE_DOMAIN=https://kpsmirza.in`, and an absolute `UPLOAD_DIR`).
+4. Create a MySQL database and user in hPanel and fill in the `DB_*` values.
+5. Run migrations and seed once (via the hPanel terminal):
+   `npm run db:migrate && npm run db:seed`
+6. Bind `kpsmirza.in` and `www.kpsmirza.in` to the app; SSL is issued
+   automatically.
+
+Hostinger Node apps run on demand (cold starts), have a 120-second request
+timeout, and do not support inbound WebSockets or always-on background workers —
+all fine for this site.
+
+## SEO
+
+- Canonical/OG URLs live in `index.html` and `SCHOOL_INFO.domain`
+  (`src/data/site.ts`).
+- The sitemap is `public/sitemap.xml`; `robots.txt` allows the site but disallows
+  `/admincms`.
+- Per-route titles, descriptions, keywords, and robots directives are managed
+  from **Admin → SEO Pages**.
+
+If the production domain ever changes, update `index.html`,
+`src/data/site.ts`, `public/sitemap.xml`, `public/robots.txt`, and `SITE_DOMAIN`.

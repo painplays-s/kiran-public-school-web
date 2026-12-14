@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import {
   GraduationCap,
   Sparkles,
@@ -10,15 +11,10 @@ import {
   MapPin,
   Phone,
   Mail,
-  Clock
+  Clock,
 } from 'lucide-react';
 import RouteLink from './RouteLink';
-import { SCHOOL_INFO, ROUTE_SEO_CONFIG } from '../data/site';
-import { NOTICES_DATA } from '../data/notices';
-
-interface NavbarProps {
-  currentRoute: string;
-}
+import { useSiteData } from '../context/SiteDataContext';
 
 const navLinks = [
   { label: 'Home', path: '/' },
@@ -27,11 +23,15 @@ const navLinks = [
   { label: 'Admissions', path: '/admissions' },
   { label: 'Notices', path: '/notices' },
   { label: 'Gallery', path: '/gallery' },
-  { label: 'Contact', path: '/contact' }
+  { label: 'Contact', path: '/contact' },
 ];
 
-export const Navbar = ({ currentRoute }: NavbarProps) => {
+export const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
+  const currentRoute = location.pathname;
+  const { data } = useSiteData();
+  const { schoolInfo } = data;
 
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
@@ -40,16 +40,16 @@ export const Navbar = ({ currentRoute }: NavbarProps) => {
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1.5 text-amber-400 font-semibold">
               <Sparkles className="w-3.5 h-3.5" />
-              Admissions Open {SCHOOL_INFO.academicYear}
+              Admissions Open {schoolInfo.academicYear}
             </span>
             <span className="hidden sm:inline text-slate-500">|</span>
-            <span className="hidden sm:inline text-slate-300">{SCHOOL_INFO.affiliation}</span>
+            <span className="hidden sm:inline text-slate-300">{schoolInfo.affiliation}</span>
           </div>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-18 py-3">
+        <div className="flex items-center justify-between h-18 py-3 gap-3">
           <RouteLink
             to="/"
             className="flex items-center gap-3 text-left group cursor-pointer rounded-xl focus-visible:ring-2 focus-visible:ring-blue-900 focus-visible:ring-offset-2"
@@ -59,10 +59,10 @@ export const Navbar = ({ currentRoute }: NavbarProps) => {
             </div>
             <div>
               <span className="block text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-tight">
-                {SCHOOL_INFO.shortName}
+                {schoolInfo.shortName}
               </span>
               <span className="block text-[11px] font-medium text-slate-500 tracking-wide uppercase">
-                Est. {SCHOOL_INFO.established} • Senior Secondary
+                Est. {schoolInfo.established} • Senior Secondary
               </span>
             </div>
           </RouteLink>
@@ -70,15 +70,20 @@ export const Navbar = ({ currentRoute }: NavbarProps) => {
           <nav className="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
             {navLinks.map((link) => {
               const isActive = currentRoute === link.path;
+              const isContact = link.path === '/contact';
+              const base =
+                'px-3.5 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-900 focus-visible:ring-offset-2';
+              const style = isActive
+                ? 'bg-blue-50 text-blue-900 shadow-2xs'
+                : isContact
+                  ? 'text-amber-800 bg-amber-50 ring-1 ring-amber-200 hover:bg-amber-100'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80';
               return (
                 <RouteLink
                   key={link.path}
                   to={link.path}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-900 focus-visible:ring-offset-2 ${isActive
-                    ? 'bg-blue-50 text-blue-900 shadow-2xs'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80'
-                    }`}
+                  className={`${base} ${style}`}
                 >
                   {link.label}
                 </RouteLink>
@@ -86,24 +91,40 @@ export const Navbar = ({ currentRoute }: NavbarProps) => {
             })}
           </nav>
 
-
-
-          <div className="flex lg:hidden items-center gap-2">
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-900"
-              aria-label="Toggle Navigation Menu"
-              aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-navigation"
+          <div className="flex items-center gap-2">
+            <RouteLink
+              to="/contact#enquiry"
+              className="hidden lg:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-extrabold shadow-sm transition cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
+              Admission Enquiry
+              <ArrowRight className="w-4 h-4" />
+            </RouteLink>
+
+            <div className="flex lg:hidden items-center gap-2">
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-900"
+                aria-label="Toggle Navigation Menu"
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-navigation"
+              >
+                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
       {mobileMenuOpen && (
         <div id="mobile-navigation" className="lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 shadow-xl">
+          <RouteLink
+            to="/contact#enquiry"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center justify-center gap-2 mb-3 px-4 py-3 rounded-xl bg-amber-500 text-slate-950 text-sm font-extrabold cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-500"
+          >
+            Admission Enquiry
+            <ArrowRight className="w-4 h-4" />
+          </RouteLink>
           <nav className="flex flex-col space-y-1" aria-label="Mobile Navigation">
             {navLinks.map((link) => {
               const isActive = currentRoute === link.path;
@@ -113,10 +134,11 @@ export const Navbar = ({ currentRoute }: NavbarProps) => {
                   to={link.path}
                   onClick={() => setMobileMenuOpen(false)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-900 ${isActive
-                    ? 'bg-blue-900 text-white'
-                    : 'text-slate-700 hover:bg-slate-100'
-                    }`}
+                  className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-900 ${
+                    isActive
+                      ? 'bg-blue-900 text-white'
+                      : 'text-slate-700 hover:bg-slate-100'
+                  }`}
                 >
                   <span>{link.label}</span>
                   <ChevronRight className="w-4 h-4 opacity-70" />
@@ -124,122 +146,148 @@ export const Navbar = ({ currentRoute }: NavbarProps) => {
               );
             })}
           </nav>
-
         </div>
       )}
     </header>
   );
 };
 
-export const NoticeTicker = () => (
-  <div className="bg-blue-950 text-white border-b border-blue-900">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-      <div className="flex items-center gap-3 overflow-hidden">
-        <span className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500 text-slate-950 text-xs font-extrabold uppercase tracking-wider">
-          <Bell className="w-3.5 h-3.5" />
-          Latest Notice
-        </span>
-        <p className="text-xs sm:text-sm text-blue-100 truncate font-medium">
-          {NOTICES_DATA[0].title} – <span className="text-amber-300">{NOTICES_DATA[0].date}</span>
-        </p>
-      </div>
-      <RouteLink
-        to="/notices"
-        className="shrink-0 inline-flex items-center gap-1 text-xs font-bold text-amber-400 hover:text-amber-300 transition cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-400"
-      >
-        All Circulars
-        <ArrowRight className="w-3.5 h-3.5" />
-      </RouteLink>
-    </div>
-  </div>
-);
+export const NoticeTicker = () => {
+  const { data } = useSiteData();
+  const latest = data.notices[0];
+  if (!latest) return null;
 
-export const Footer = () => (
-  <footer className="bg-slate-950 text-slate-300 border-t border-slate-800">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-10 justify-items-center text-center">
-        <div className="space-y-4 flex flex-col items-center text-center">
-          <div className="flex items-center justify-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-900 flex items-center justify-center text-amber-400">
-              <GraduationCap className="w-6 h-6" />
-            </div>
-            <div>
-              <h3 className="text-white font-extrabold text-base">{SCHOOL_INFO.name}</h3>
-              <p className="text-xs text-slate-400">Est. {SCHOOL_INFO.established} • Senior Secondary</p>
-            </div>
-          </div>
-          <p className="text-sm text-slate-400 leading-relaxed">
-            Empowering learners with academic rigor, ethical values, and modern STEM and creative skills in a safe, inclusive environment.
+  return (
+    <div className="bg-blue-950 text-white border-b border-blue-900">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="flex items-center gap-3 overflow-hidden">
+          <span className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500 text-slate-950 text-xs font-extrabold uppercase tracking-wider">
+            <Bell className="w-3.5 h-3.5" />
+            Latest Notice
+          </span>
+          <p className="text-xs sm:text-sm text-blue-100 truncate font-medium">
+            {latest.title} – <span className="text-amber-300">{latest.date}</span>
           </p>
         </div>
-
-        <div>
-          <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-4">Quick Links</h4>
-          <ul className="space-y-2.5 text-sm">
-            {[
-              { label: 'About Our Heritage', path: '/about' },
-              { label: 'Academics & Facilities', path: '/academics' },
-              { label: 'Admissions & Fee Structure', path: '/admissions' },
-              { label: 'Notices & Exam Circulars', path: '/notices' },
-              { label: 'Campus Showcase', path: '/gallery' },
-              { label: 'Contact & Directions', path: '/contact' }
-            ].map((item) => (
-              <li key={item.path}>
-                <RouteLink
-                  to={item.path}
-                  className="text-slate-400 hover:text-amber-400 transition flex items-center justify-center gap-1.5 cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-400"
-                >
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
-                  {item.label}
-                </RouteLink>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-4">Campus Office</h4>
-          <ul className="space-y-3 text-sm text-slate-400">
-            <li className="flex items-start justify-center gap-2.5 text-center">
-              <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-1" />
-              <span>{SCHOOL_INFO.address}</span>
-            </li>
-            <li className="flex items-center justify-center gap-2.5">
-              <Phone className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>{SCHOOL_INFO.phone}</span>
-            </li>
-            <li className="flex items-center justify-center gap-2.5">
-              <Mail className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>{SCHOOL_INFO.email}</span>
-            </li>
-            <li className="flex items-center justify-center gap-2.5">
-              <Clock className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>{SCHOOL_INFO.officeHours}</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div className="mt-12 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-x-8 gap-y-2 text-center text-xs text-slate-500">
-        <p>© {new Date().getFullYear()} {SCHOOL_INFO.name}. All rights reserved.</p>
-        <p>{SCHOOL_INFO.affiliation}</p>
-        <div className="w-full flex flex-col items-center justify-center text-center gap-1">
-          <p className="text-center">Created and maintained by BinaryVision Codeworks</p>
-          <p className="text-center">Contact: 9365042121</p>
-          <p className="text-center">Email: <a href="mailto:owner.binaryvision@gmail.com">owner.binaryvision@gmail.com</a></p>
-        </div>
+        <RouteLink
+          to="/notices"
+          className="shrink-0 inline-flex items-center gap-1 text-xs font-bold text-amber-400 hover:text-amber-300 transition cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-400"
+        >
+          All Circulars
+          <ArrowRight className="w-3.5 h-3.5" />
+        </RouteLink>
       </div>
     </div>
-  </footer>
-);
+  );
+};
 
-interface SeoHeadManagerProps {
-  currentRoute: string;
+export const Footer = () => {
+  const { data } = useSiteData();
+  const { schoolInfo } = data;
+
+  return (
+    <footer className="bg-slate-950 text-slate-300 border-t border-slate-800">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-10 justify-items-center text-center">
+          <div className="space-y-4 flex flex-col items-center text-center">
+            <div className="flex items-center justify-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-blue-900 flex items-center justify-center text-amber-400">
+                <GraduationCap className="w-6 h-6" />
+              </div>
+              <div>
+                <h3 className="text-white font-extrabold text-base">{schoolInfo.name}</h3>
+                <p className="text-xs text-slate-400">Est. {schoolInfo.established} • Senior Secondary</p>
+              </div>
+            </div>
+            <p className="text-sm text-slate-400 leading-relaxed">
+              Empowering learners with academic rigor, ethical values, and modern STEM and creative skills in a safe, inclusive environment.
+            </p>
+          </div>
+
+          <div>
+            <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+            <ul className="space-y-2.5 text-sm">
+              {[
+                { label: 'About Our Heritage', path: '/about' },
+                { label: 'Academics & Facilities', path: '/academics' },
+                { label: 'Admissions & Fee Structure', path: '/admissions' },
+                { label: 'Notices & Exam Circulars', path: '/notices' },
+                { label: 'Campus Showcase', path: '/gallery' },
+                { label: 'Admission Enquiry', path: '/contact#enquiry' },
+              ].map((item) => (
+                <li key={item.path}>
+                  <RouteLink
+                    to={item.path}
+                    className="text-slate-400 hover:text-amber-400 transition flex items-center justify-center gap-1.5 cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-400"
+                  >
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
+                    {item.label}
+                  </RouteLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-4">Campus Office</h4>
+            <ul className="space-y-3 text-sm text-slate-400">
+              <li className="flex items-start justify-center gap-2.5 text-center">
+                <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-1" />
+                <span>{schoolInfo.address}</span>
+              </li>
+              <li className="flex items-center justify-center gap-2.5">
+                <Phone className="w-4 h-4 text-amber-400 shrink-0" />
+                <span>{schoolInfo.phone}</span>
+              </li>
+              <li className="flex items-center justify-center gap-2.5">
+                <Mail className="w-4 h-4 text-amber-400 shrink-0" />
+                <span>{schoolInfo.email}</span>
+              </li>
+              <li className="flex items-center justify-center gap-2.5">
+                <Clock className="w-4 h-4 text-amber-400 shrink-0" />
+                <span>{schoolInfo.officeHours}</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-12 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-x-8 gap-y-2 text-center text-xs text-slate-500">
+          <p>© {new Date().getFullYear()} {schoolInfo.name}. All rights reserved.</p>
+          <p>{schoolInfo.affiliation}</p>
+          <div className="w-full flex flex-col items-center justify-center text-center gap-1">
+            <p className="text-center">Created and maintained by BinaryVision Codeworks</p>
+            <p className="text-center">Contact: 9365042121</p>
+            <p className="text-center">Email: <a href="mailto:owner.binaryvision@gmail.com">owner.binaryvision@gmail.com</a></p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+const FALLBACK_SEO: SeoConfigLike = {
+  title: 'Kiran Public School',
+  description: 'Kiran Public School offers holistic education from Pre-Primary to Class XII.',
+  keywords: 'Kiran Public School',
+  ogType: 'website',
+  robots: 'index, follow',
+};
+
+interface SeoConfigLike {
+  title: string;
+  description: string;
+  keywords: string;
+  ogType: string;
+  robots: string;
 }
 
-export const SeoHeadManager = ({ currentRoute }: SeoHeadManagerProps) => {
-  const seo = ROUTE_SEO_CONFIG[currentRoute] || ROUTE_SEO_CONFIG['/404'];
-  const canonicalUrl = currentRoute === '/' ? `${SCHOOL_INFO.domain}/` : `${SCHOOL_INFO.domain}${currentRoute}`;
+export const SeoHeadManager = () => {
+  const location = useLocation();
+  const { data } = useSiteData();
+  const currentRoute = location.pathname === '/' ? '/' : location.pathname.replace(/\/+$/, '');
+  const seo = data.seo[currentRoute] || data.seo['/404'] || FALLBACK_SEO;
+  const domain = (data.schoolInfo.domain || '').replace(/\/+$/, '');
+  const canonicalUrl = currentRoute === '/' ? `${domain}/` : `${domain}${currentRoute}`;
 
   useEffect(() => {
     document.title = seo.title;
@@ -256,17 +304,17 @@ export const SeoHeadManager = ({ currentRoute }: SeoHeadManagerProps) => {
 
     upsertMeta('name', 'description', seo.description);
     upsertMeta('name', 'keywords', seo.keywords);
-    upsertMeta('name', 'robots', currentRoute === '/404' ? 'noindex, follow' : 'index, follow');
+    upsertMeta('name', 'robots', seo.robots || (currentRoute === '/404' ? 'noindex, follow' : 'index, follow'));
     upsertMeta('property', 'og:title', seo.title);
     upsertMeta('property', 'og:description', seo.description);
     upsertMeta('property', 'og:url', canonicalUrl);
     upsertMeta('property', 'og:type', seo.ogType);
-    upsertMeta('property', 'og:site_name', SCHOOL_INFO.name);
-    upsertMeta('property', 'og:image', `${SCHOOL_INFO.domain}/og-image.png`);
+    upsertMeta('property', 'og:site_name', data.schoolInfo.name);
+    upsertMeta('property', 'og:image', `${domain}/og-image.png`);
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', seo.title);
     upsertMeta('name', 'twitter:description', seo.description);
-    upsertMeta('name', 'twitter:image', `${SCHOOL_INFO.domain}/og-image.png`);
+    upsertMeta('name', 'twitter:image', `${domain}/og-image.png`);
 
     let canonicalLink = document.querySelector('link[rel="canonical"]');
     if (!canonicalLink) {
@@ -288,13 +336,13 @@ export const SeoHeadManager = ({ currentRoute }: SeoHeadManagerProps) => {
     const schemaPayload = {
       '@context': 'https://schema.org',
       '@type': 'School',
-      name: SCHOOL_INFO.name,
-      url: SCHOOL_INFO.domain,
-      foundingDate: SCHOOL_INFO.established,
-      description: seo.description
+      name: data.schoolInfo.name,
+      url: domain,
+      foundingDate: data.schoolInfo.established,
+      description: seo.description,
     };
     scriptEl.textContent = JSON.stringify(schemaPayload);
-  }, [currentRoute, seo, canonicalUrl]);
+  }, [currentRoute, seo, canonicalUrl, data.schoolInfo]);
 
   return null;
 };

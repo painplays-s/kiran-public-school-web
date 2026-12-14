@@ -4,7 +4,7 @@ export const SCHOOL_INFO = {
   tagline: "Nurturing Curious Minds, Building Principled Leaders",
   affiliation: "A Co-Educational Senior Secondary School",
   established: "1998",
-  domain: "https://kiran-public-school-web.pages.dev",
+  domain: "https://kpsmirza.in",
   phone: "Available on request",
   altPhone: "Admissions office",
   email: "Contact through the school office",

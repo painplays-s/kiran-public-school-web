@@ -1,9 +1,11 @@
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import RouteLink from '../components/RouteLink';
-import { SCHOOL_INFO } from '../data/site';
-import { PRINCIPAL_MESSAGE } from '../data/home';
+import { useSiteData } from '../context/SiteDataContext';
 
 export default function AboutPage() {
+  const { data } = useSiteData();
+  const { schoolInfo, principal } = data;
+
   return (
     <div className="py-12 sm:py-16 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
@@ -13,7 +15,7 @@ export default function AboutPage() {
             28 Years of Shaping Scholars & Responsible Citizens
           </h1>
           <p className="text-slate-600 text-base sm:text-lg mt-4 leading-relaxed">
-            Founded in {SCHOOL_INFO.established} by the Kiran Educational Trust, our institution has grown into one of the region’s premier Senior Secondary schools, serving over 1,850 students.
+            Founded in {schoolInfo.established} by the Kiran Educational Trust, our institution has grown into one of the region’s premier Senior Secondary schools, serving over 1,850 students.
           </p>
         </div>
 
@@ -48,18 +50,18 @@ export default function AboutPage() {
         <div className="bg-blue-950 text-white rounded-2xl p-8 shadow-lg">
           <span className="text-xs font-extrabold uppercase tracking-wider text-amber-400">From the Principal&apos;s Desk</span>
           <h2 className="text-2xl font-extrabold mt-2">Education That Awakens Curiosity & Purpose</h2>
-          <p className="text-blue-100 text-sm sm:text-base leading-relaxed mt-4">{PRINCIPAL_MESSAGE.quote}</p>
-          <p className="text-blue-100 text-sm sm:text-base leading-relaxed mt-3">{PRINCIPAL_MESSAGE.response}</p>
+          <p className="text-blue-100 text-sm sm:text-base leading-relaxed mt-4">{principal.quote}</p>
+          <p className="text-blue-100 text-sm sm:text-base leading-relaxed mt-3">{principal.response}</p>
           <div className="mt-6 flex items-center gap-3">
             <img
-              src={PRINCIPAL_MESSAGE.image}
-              alt={PRINCIPAL_MESSAGE.name}
+              src={principal.image}
+              alt={principal.name}
               className="w-12 h-12 rounded-full object-cover border border-amber-300/40 bg-slate-100"
               loading="lazy"
             />
             <div>
-              <p className="font-bold text-white text-sm">{PRINCIPAL_MESSAGE.name}</p>
-              <p className="text-xs text-blue-200">{PRINCIPAL_MESSAGE.credential}</p>
+              <p className="font-bold text-white text-sm">{principal.name}</p>
+              <p className="text-xs text-blue-200">{principal.credential}</p>
             </div>
           </div>
         </div>

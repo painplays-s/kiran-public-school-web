@@ -1,12 +1,10 @@
 import { useMemo, useState } from 'react';
-import { Calendar, FileText, Search, Printer } from 'lucide-react';
+import { Calendar, FileText, Search, Printer, Paperclip } from 'lucide-react';
 import Modal from '../components/Modal';
-import { SCHOOL_INFO } from '../data/site';
-import { NOTICES_DATA, NoticeItem } from '../data/notices';
+import { useSiteData } from '../context/SiteDataContext';
+import type { NoticeItem, SchoolInfo } from '../types';
 
-const categories = ['All', 'Admissions', 'Exams', 'Events', 'Holidays'];
-
-async function downloadCircularPdf(notice: NoticeItem) {
+async function downloadCircularPdf(notice: NoticeItem, schoolInfo: SchoolInfo) {
   const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({ unit: 'pt', format: 'a4' });
   const margin = 48;
@@ -27,11 +25,11 @@ async function downloadCircularPdf(notice: NoticeItem) {
   doc.setTextColor(255, 255, 255);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(22);
-  doc.text(SCHOOL_INFO.name, margin, 42);
+  doc.text(schoolInfo.name, margin, 42);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10);
-  doc.text(SCHOOL_INFO.affiliation, margin, 60);
-  doc.text(`${SCHOOL_INFO.address} | ${SCHOOL_INFO.officeHours}`, margin, 75);
+  doc.text(schoolInfo.affiliation, margin, 60);
+  doc.text(`${schoolInfo.address} | ${schoolInfo.officeHours}`, margin, 75);
 
   let y = 136;
   doc.setTextColor(30, 41, 59);
@@ -114,22 +112,25 @@ async function downloadCircularPdf(notice: NoticeItem) {
   doc.setFontSize(11);
   doc.text(`Sd/- Principal`, pageWidth - margin, y + 24, { align: 'right' });
   doc.setFont('helvetica', 'normal');
-  doc.text(SCHOOL_INFO.shortName, pageWidth - margin, y + 40, { align: 'right' });
+  doc.text(schoolInfo.shortName, pageWidth - margin, y + 40, { align: 'right' });
   doc.setFontSize(9);
   doc.setTextColor(100, 116, 139);
-  doc.text(`Generated from ${SCHOOL_INFO.domain}`, margin, pageHeight - 32);
+  doc.text(`Generated from ${schoolInfo.domain}`, margin, pageHeight - 32);
 
   doc.save(`${notice.id}.pdf`);
 }
 
 export default function NoticesPage() {
+  const { data } = useSiteData();
+  const { schoolInfo, notices } = data;
+  const categories = ['All', ...data.noticeCategories];
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCircular, setActiveCircular] = useState<NoticeItem | null>(null);
 
   const filteredNotices = useMemo(() => {
     const query = searchQuery.toLowerCase();
-    return NOTICES_DATA.filter((item) => {
+    return notices.filter((item) => {
       const matchesCategory = selectedCategory === 'All' || item.category === selectedCategory;
       const matchesQuery =
         item.title.toLowerCase().includes(query) ||
@@ -137,7 +138,7 @@ export default function NoticesPage() {
         item.id.toLowerCase().includes(query);
       return matchesCategory && matchesQuery;
     });
-  }, [selectedCategory, searchQuery]);
+  }, [notices, selectedCategory, searchQuery]);
 
   return (
     <div className="py-12 sm:py-16 bg-slate-50 min-h-[75vh]">
@@ -239,17 +240,28 @@ export default function NoticesPage() {
           </div>
           <div className="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
             <div className="border-b border-slate-200 pb-3">
-              <p className="text-xs font-bold text-slate-500 uppercase">{SCHOOL_INFO.name}</p>
+              <p className="text-xs font-bold text-slate-500 uppercase">{schoolInfo.name}</p>
               <h4 className="text-xl font-extrabold text-slate-900 mt-1">{activeCircular.title}</h4>
               <p className="text-xs text-slate-500 mt-1">Issued on: {activeCircular.date} • Category: {activeCircular.category}</p>
             </div>
             <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
               {activeCircular.body}
             </p>
+            {activeCircular.attachmentUrl && (
+              <a
+                href={activeCircular.attachmentUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-900 hover:underline"
+              >
+                <Paperclip className="w-4 h-4" />
+                View attached document
+              </a>
+            )}
             <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-              <span className="text-xs text-slate-500 font-semibold">Sd/- Principal, {SCHOOL_INFO.shortName}</span>
+              <span className="text-xs text-slate-500 font-semibold">Sd/- Principal, {schoolInfo.shortName}</span>
               <button
-                onClick={() => downloadCircularPdf(activeCircular)}
+                onClick={() => downloadCircularPdf(activeCircular, schoolInfo)}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
               >
                 <Printer className="w-4 h-4" />

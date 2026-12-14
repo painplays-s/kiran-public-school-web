@@ -1,12 +1,12 @@
 import { AlertTriangle, Home } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 import RouteLink from '../components/RouteLink';
-import { SCHOOL_INFO } from '../data/site';
+import { useSiteData } from '../context/SiteDataContext';
 
-interface Custom404PageProps {
-  attemptedPath: string;
-}
+export default function Custom404Page() {
+  const location = useLocation();
+  const { data } = useSiteData();
 
-export default function Custom404Page({ attemptedPath }: Custom404PageProps) {
   return (
     <div className="min-h-[75vh] bg-slate-50 flex items-center justify-center px-4 py-16">
       <div className="max-w-xl w-full bg-white rounded-3xl border border-slate-200 shadow-lg p-8 sm:p-12 text-center space-y-6">
@@ -22,7 +22,7 @@ export default function Custom404Page({ attemptedPath }: Custom404PageProps) {
             404 | Page Not Found
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed pt-1">
-            The page <code className="px-1.5 py-0.5 rounded bg-slate-100 text-blue-900 font-mono text-xs">{attemptedPath}</code> may have been moved, archived, or typed incorrectly.
+            The page <code className="px-1.5 py-0.5 rounded bg-slate-100 text-blue-900 font-mono text-xs">{location.pathname}</code> may have been moved, archived, or typed incorrectly.
           </p>
         </div>
 
@@ -38,7 +38,7 @@ export default function Custom404Page({ attemptedPath }: Custom404PageProps) {
             to="/admissions"
             className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow-sm transition cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
           >
-            Admissions {SCHOOL_INFO.academicYear}
+            Admissions {data.schoolInfo.academicYear}
           </RouteLink>
           <RouteLink
             to="/notices"

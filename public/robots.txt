@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /admincms
 
-Sitemap: https://kiran-public-school-web.pages.dev/sitemap.xml
+Sitemap: https://kpsmirza.in/sitemap.xml
