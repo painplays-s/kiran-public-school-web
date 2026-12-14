@@ -1,11 +1,11 @@
-# Kiran Public School Website
+﻿# Kiran Public School Website
 
-Full-stack website for Kiran Public School (Mirza) — a React + TypeScript + Vite
+Full-stack website for Kiran Public School (Mirza) â€” a React + TypeScript + Vite
 single-page app served by an Express API with a MySQL database and a private
 admin CMS.
 
-- Public site: `https://kpsmirza.in`
-- Admin console: `https://kpsmirza.in/admincms` (not linked anywhere public)
+- Public site: `https://www.kpsmirza.in`
+- Admin console: `https://www.kpsmirza.in/admincms` (not linked anywhere public)
 
 ## Stack
 
@@ -81,7 +81,7 @@ admin CMS.
 - Sessions use a signed JWT in an httpOnly `kps_admin` cookie (7 days).
 - The console is excluded from `robots.txt` and the sitemap, and both the admin
   pages and server responses send `noindex` directives. The password is the real
-  protection — the hidden path is only an extra layer.
+  protection â€” the hidden path is only an extra layer.
 
 Content managed from the console: notices, gallery, faculty, HSLC toppers,
 campus pillars, home stats, admission steps, fee structure, notice/gallery
@@ -113,7 +113,7 @@ disk, and recorded in `media_assets`. Set `UPLOAD_DIR` to an absolute path
    - Build command: `npm install --include=dev && npm run build`
    - Start command: `npm start`
 3. Add the environment variables from `.env.example` (database, admin, JWT,
-   `SITE_DOMAIN=https://kpsmirza.in`, and an absolute `UPLOAD_DIR`).
+   `SITE_DOMAIN=https://www.kpsmirza.in`, and an absolute `UPLOAD_DIR`).
 4. Create a MySQL database and user in hPanel and fill in the `DB_*` values.
 5. Run migrations and seed once (via the hPanel terminal):
    `npm run db:migrate && npm run db:seed`
@@ -121,7 +121,7 @@ disk, and recorded in `media_assets`. Set `UPLOAD_DIR` to an absolute path
    automatically.
 
 Hostinger Node apps run on demand (cold starts), have a 120-second request
-timeout, and do not support inbound WebSockets or always-on background workers —
+timeout, and do not support inbound WebSockets or always-on background workers â€”
 all fine for this site.
 
 ## SEO
@@ -131,7 +131,8 @@ all fine for this site.
 - The sitemap is `public/sitemap.xml`; `robots.txt` allows the site but disallows
   `/admincms`.
 - Per-route titles, descriptions, keywords, and robots directives are managed
-  from **Admin → SEO Pages**.
+  from **Admin â†’ SEO Pages**.
 
 If the production domain ever changes, update `index.html`,
 `src/data/site.ts`, `public/sitemap.xml`, `public/robots.txt`, and `SITE_DOMAIN`.
+

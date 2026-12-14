@@ -64,6 +64,7 @@ const defaultData: SiteData = {
 interface SiteDataContextValue {
   data: SiteData;
   loading: boolean;
+  hasLiveData: boolean;
   error: string | null;
   refresh: () => void;
 }
@@ -71,6 +72,7 @@ interface SiteDataContextValue {
 const SiteDataContext = createContext<SiteDataContextValue>({
   data: defaultData,
   loading: false,
+  hasLiveData: false,
   error: null,
   refresh: () => {},
 });
@@ -78,6 +80,7 @@ const SiteDataContext = createContext<SiteDataContextValue>({
 export function SiteDataProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<SiteData>(defaultData);
   const [loading, setLoading] = useState(true);
+  const [hasLiveData, setHasLiveData] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -90,11 +93,12 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
           schoolInfo: remote.schoolInfo ?? prev.schoolInfo,
           seo: { ...prev.seo, ...(remote.seo || {}) },
         }));
+        setHasLiveData(true);
       }
       setError(null);
     } catch {
       // Keep bundled fallback content so the public site always renders.
-      setError('Live content is temporarily unavailable — showing the last published version.');
+      setError('Live content is temporarily unavailable ? showing the last published version.');
     } finally {
       setLoading(false);
     }
@@ -105,8 +109,8 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
   }, [load]);
 
   const value = useMemo<SiteDataContextValue>(
-    () => ({ data, loading, error, refresh: load }),
-    [data, loading, error, load],
+    () => ({ data, loading, hasLiveData, error, refresh: load }),
+    [data, loading, hasLiveData, error, load],
   );
 
   return <SiteDataContext.Provider value={value}>{children}</SiteDataContext.Provider>;

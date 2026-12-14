@@ -1,4 +1,4 @@
-import { query, one, pool } from '../db.js';
+﻿import { query, one, pool } from '../db.js';
 import { config } from '../config.js';
 
 const SCHOOL_INFO = {
@@ -8,13 +8,19 @@ const SCHOOL_INFO = {
   tagline: 'Nurturing Curious Minds, Building Principled Leaders',
   affiliation: 'A Co-Educational Senior Secondary School',
   established: '1998',
-  domain: 'https://kpsmirza.in',
+  domain: 'https://www.kpsmirza.in',
   phone: 'Available on request',
   alt_phone: 'Admissions office',
   email: 'Contact through the school office',
   address: 'Campus address available on request',
   office_hours: 'School working hours',
   academic_year: '2026–27',
+  logo_url: '',
+  admission_banner_enabled: 1,
+  admission_banner_text: 'Admissions Open 2026–27',
+  facebook_url: '',
+  instagram_url: '',
+  whatsapp_url: '',
 };
 
 const PRINCIPAL = {

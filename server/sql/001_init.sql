@@ -1,4 +1,4 @@
--- Kiran Public School — initial schema (MySQL 8, utf8mb4)
+﻿-- Kiran Public School — initial schema (MySQL 8, utf8mb4)
 -- Safe to run multiple times (CREATE TABLE IF NOT EXISTS).
 
 SET NAMES utf8mb4;
@@ -17,6 +17,12 @@ CREATE TABLE IF NOT EXISTS school_info (
   address       VARCHAR(500) NOT NULL DEFAULT '',
   office_hours  VARCHAR(255) NOT NULL DEFAULT '',
   academic_year VARCHAR(40)  NOT NULL DEFAULT '',
+  logo_url      VARCHAR(500) NOT NULL DEFAULT '',
+  admission_banner_enabled TINYINT(1) NOT NULL DEFAULT 1,
+  admission_banner_text VARCHAR(160) NOT NULL DEFAULT 'Admissions Open 2026–27',
+  facebook_url  VARCHAR(500) NOT NULL DEFAULT '',
+  instagram_url VARCHAR(500) NOT NULL DEFAULT '',
+  whatsapp_url  VARCHAR(500) NOT NULL DEFAULT '',
   updated_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

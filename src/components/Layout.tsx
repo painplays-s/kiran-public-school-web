@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import RouteLink from './RouteLink';
 import { useSiteData } from '../context/SiteDataContext';
+import { SocialIconLinks } from './SocialLinks';
 
 const navLinks = [
   { label: 'Home', path: '/' },
@@ -153,8 +154,23 @@ export const Navbar = () => {
 };
 
 export const NoticeTicker = () => {
-  const { data } = useSiteData();
-  const latest = data.notices[0];
+  const { data, loading, hasLiveData } = useSiteData();
+  const latest = data.notices.find((notice) => notice.isPinned) || data.notices[0];
+
+  if (loading && !hasLiveData) {
+    return (
+      <div className="bg-blue-950 text-white border-b border-blue-900" aria-hidden="true">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-3">
+          <span className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/90 text-slate-950 text-xs font-extrabold uppercase tracking-wider">
+            <Bell className="w-3.5 h-3.5" />
+            Latest Notice
+          </span>
+          <div className="h-4 w-full max-w-xl rounded bg-blue-800/70 animate-pulse" />
+        </div>
+      </div>
+    );
+  }
+
   if (!latest) return null;
 
   return (
@@ -166,7 +182,7 @@ export const NoticeTicker = () => {
             Latest Notice
           </span>
           <p className="text-xs sm:text-sm text-blue-100 truncate font-medium">
-            {latest.title} – <span className="text-amber-300">{latest.date}</span>
+            {latest.title} ? <span className="text-amber-300">{latest.date}</span>
           </p>
         </div>
         <RouteLink

@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { Navbar, Footer, NoticeTicker, SeoHeadManager } from './components/Layout';
+import { FloatingSocialLinks } from './components/SocialLinks';
+import { useSiteData } from './context/SiteDataContext';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import AcademicsPage from './pages/AcademicsPage';

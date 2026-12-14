@@ -1,4 +1,4 @@
-import 'dotenv/config';
+﻿import 'dotenv/config';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -11,7 +11,7 @@ export const config = {
   isProd: nodeEnv === 'production',
   nodeEnv,
   port: Number(process.env.PORT || 3000),
-  siteDomain: (process.env.SITE_DOMAIN || 'https://kpsmirza.in').replace(/\/+$/, ''),
+  siteDomain: (process.env.SITE_DOMAIN || 'https://www.kpsmirza.in').replace(/\/+$/, ''),
   db: {
     host: process.env.DB_HOST || 'localhost',
     port: Number(process.env.DB_PORT || 3306),
@@ -31,3 +31,4 @@ export const config = {
 };
 
 export default config;
+

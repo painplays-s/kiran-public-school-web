@@ -1,16 +1,22 @@
-export const SCHOOL_INFO = {
+﻿export const SCHOOL_INFO = {
   name: "Kiran Public School",
   shortName: "Kiran Public School",
   tagline: "Nurturing Curious Minds, Building Principled Leaders",
   affiliation: "A Co-Educational Senior Secondary School",
   established: "1998",
-  domain: "https://kpsmirza.in",
+  domain: "https://www.kpsmirza.in",
   phone: "Available on request",
   altPhone: "Admissions office",
   email: "Contact through the school office",
   address: "Campus address available on request",
   officeHours: "School working hours",
-  academicYear: "2026–27"
+  academicYear: "2026–27",
+  logoUrl: "",
+  admissionBannerEnabled: true,
+  admissionBannerText: "Admissions Open 2026–27",
+  facebookUrl: "",
+  instagramUrl: "",
+  whatsappUrl: ""
 };
 
 export const ROUTE_SEO_CONFIG: Record<string, { title: string; description: string; keywords: string; ogType: string }> = {

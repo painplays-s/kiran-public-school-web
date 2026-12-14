@@ -1,4 +1,4 @@
-import type { FieldConfig, FilterConfig, ResourceConfig, SelectOption } from './types';
+﻿import type { FieldConfig, FilterConfig, ResourceConfig, SelectOption } from './types';
 import { ICON_OPTIONS } from '../lib/icons';
 
 const BOOLEAN_FILTER = (label = 'Status'): FilterConfig => ({
@@ -40,7 +40,7 @@ export const resourceConfigs: ResourceConfig[] = [
     orderable: false,
     exportCsv: true,
     searchable: true,
-    searchPlaceholder: 'Search by code, title, category…',
+    searchPlaceholder: 'Search by code, title, categoryâ€¦',
     defaultSort: { key: 'notice_date', dir: 'desc' },
     columns: [
       { key: 'notice_code', label: 'Code', sortable: true },
@@ -80,7 +80,7 @@ export const resourceConfigs: ResourceConfig[] = [
     orderable: true,
     exportCsv: true,
     searchable: true,
-    searchPlaceholder: 'Search gallery…',
+    searchPlaceholder: 'Search galleryâ€¦',
     columns: [
       { key: 'image_url', label: 'Image', type: 'image' },
       { key: 'title', label: 'Title', sortable: true },
@@ -112,7 +112,7 @@ export const resourceConfigs: ResourceConfig[] = [
     orderable: true,
     exportCsv: true,
     searchable: true,
-    searchPlaceholder: 'Search faculty…',
+    searchPlaceholder: 'Search facultyâ€¦',
     columns: [
       { key: 'image_url', label: 'Photo', type: 'image' },
       { key: 'name', label: 'Name', sortable: true },
@@ -212,7 +212,7 @@ export const resourceConfigs: ResourceConfig[] = [
     key: 'campus_pillars',
     label: 'Campus Pillars',
     singular: 'Pillar',
-    description: '“Why families choose us” cards on the home page.',
+    description: 'â€œWhy families choose usâ€ cards on the home page.',
     group: 'Content',
     orderable: true,
     searchable: true,
@@ -310,7 +310,7 @@ export const resourceConfigs: ResourceConfig[] = [
     description: 'Per-route meta titles, descriptions, and robots directives.',
     group: 'Site',
     searchable: true,
-    searchPlaceholder: 'Search route or title…',
+    searchPlaceholder: 'Search route or titleâ€¦',
     columns: [
       { key: 'route', label: 'Route', sortable: true },
       { key: 'title', label: 'Title', sortable: true },
@@ -352,12 +352,18 @@ export const SCHOOL_FIELDS: FieldConfig[] = [
   { name: 'affiliation', label: 'Affiliation line', type: 'text', full: true },
   { name: 'established', label: 'Established', type: 'text' },
   { name: 'academic_year', label: 'Academic year', type: 'text' },
-  { name: 'domain', label: 'Canonical domain', type: 'text', full: true, placeholder: 'https://kpsmirza.in' },
+  { name: 'domain', label: 'Canonical domain', type: 'text', full: true, placeholder: 'https://www.kpsmirza.in' },
+  { name: 'logo_url', label: 'School logo', type: 'image', full: true, help: 'Shown in the website header and footer. Upload a PNG/SVG/JPG.' },
+  { name: 'admission_banner_enabled', label: 'Show admission banner in top header', type: 'checkbox' },
+  { name: 'admission_banner_text', label: 'Admission banner text', type: 'text', full: true, placeholder: 'Admissions Open 2026-27' },
   { name: 'phone', label: 'Phone', type: 'text' },
   { name: 'alt_phone', label: 'Alternate phone', type: 'text' },
   { name: 'email', label: 'Email', type: 'text' },
   { name: 'office_hours', label: 'Office hours', type: 'text' },
   { name: 'address', label: 'Address', type: 'textarea', rows: 2, full: true },
+  { name: 'facebook_url', label: 'Facebook link', type: 'text', full: true, placeholder: 'https://facebook.com/yourpage' },
+  { name: 'instagram_url', label: 'Instagram link', type: 'text', full: true, placeholder: 'https://instagram.com/yourpage' },
+  { name: 'whatsapp_url', label: 'WhatsApp link', type: 'text', full: true, placeholder: 'https://wa.me/919999999999' },
 ];
 
 export const PRINCIPAL_FIELDS: FieldConfig[] = [
@@ -414,3 +420,4 @@ export const ADMIN_GROUPS: { group: string; items: { label: string; to: string }
     items: [{ label: 'Media', to: '/admincms/media' }],
   },
 ];
+

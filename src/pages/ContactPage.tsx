@@ -1,6 +1,7 @@
 import { Clock, Mail, MapPin, Phone, Sparkles } from 'lucide-react';
 import RouteLink from '../components/RouteLink';
 import EnquiryForm from '../components/EnquiryForm';
+import { SocialIconLinks } from '../components/SocialLinks';
 import { useSiteData } from '../context/SiteDataContext';
 
 export default function ContactPage() {

@@ -1,5 +1,6 @@
-User-agent: *
+﻿User-agent: *
 Allow: /
 Disallow: /admincms
 
-Sitemap: https://kpsmirza.in/sitemap.xml
+Sitemap: https://www.kpsmirza.in/sitemap.xml
+

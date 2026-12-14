@@ -1,4 +1,4 @@
-export interface SchoolInfo {
+﻿export interface SchoolInfo {
   name: string;
   shortName: string;
   tagline: string;
@@ -11,6 +11,12 @@ export interface SchoolInfo {
   address: string;
   officeHours: string;
   academicYear: string;
+  logoUrl: string;
+  admissionBannerEnabled: boolean;
+  admissionBannerText: string;
+  facebookUrl: string;
+  instagramUrl: string;
+  whatsappUrl: string;
 }
 
 export interface SeoConfig {

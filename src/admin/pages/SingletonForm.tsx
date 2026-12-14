@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+﻿import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ExternalLink, Loader2, Save } from 'lucide-react';
 import { adminApi } from '../lib/api';
@@ -17,7 +17,7 @@ interface SettingsMeta {
 const SETTINGS_META: Record<string, SettingsMeta> = {
   school: {
     title: 'School Information',
-    description: 'Core contact details and identity used across the website.',
+    description: 'Core contact details, branding, social links, and header banner settings used across the website.',
     fields: SCHOOL_FIELDS,
     viewHref: '/contact',
   },
@@ -29,11 +29,21 @@ const SETTINGS_META: Record<string, SettingsMeta> = {
   },
 };
 
+function normalizeValue(field: FieldConfig, raw: unknown): unknown {
+  if (field.type === 'checkbox') {
+    if (typeof raw === 'boolean') return raw;
+    if (typeof raw === 'number') return raw === 1;
+    const value = String(raw ?? '').trim().toLowerCase();
+    return value === '1' || value === 'true' || value === 'yes';
+  }
+  if (raw === null || raw === undefined) return '';
+  return String(raw);
+}
+
 function buildInitial(fields: FieldConfig[], row: Record<string, unknown>): Record<string, unknown> {
   const values: Record<string, unknown> = {};
   for (const field of fields) {
-    const raw = row[field.name];
-    values[field.name] = raw === null || raw === undefined ? '' : String(raw);
+    values[field.name] = normalizeValue(field, row[field.name]);
   }
   return values;
 }
@@ -84,9 +94,10 @@ function SingletonInner({ settingKey, meta }: { settingKey: string; meta: Settin
 
     setSaving(true);
     try {
-      const payload: Record<string, string> = {};
+      const payload: Record<string, unknown> = {};
       for (const field of meta.fields) {
-        payload[field.name] = String(values[field.name] ?? '');
+        const v = values[field.name];
+        payload[field.name] = field.type === 'checkbox' ? Boolean(v) : String(v ?? '');
       }
       await adminApi.saveSettings(settingKey, payload);
       toast.push('Settings saved.');
@@ -110,14 +121,14 @@ function SingletonInner({ settingKey, meta }: { settingKey: string; meta: Settin
             </Link>
             <button type="submit" form="singleton-form" className={btn.primary} disabled={saving || loading}>
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-              {saving ? 'Saving…' : 'Save changes'}
+              {saving ? 'Saving...' : 'Save changes'}
             </button>
           </>
         }
       />
 
       {loading ? (
-        <Spinner label="Loading settings…" />
+        <Spinner label="Loading settings..." />
       ) : error ? (
         <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm font-medium text-rose-700">
           {error}

@@ -1,9 +1,8 @@
-import express from 'express';
+﻿import express from 'express';
 import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
 import { query, one } from '../db.js';
 import { formatNoticeDate } from '../lib/format.js';
-import { config } from '../config.js';
 
 const router = express.Router();
 
@@ -48,6 +47,12 @@ function mapSchool(row) {
     address: row.address,
     officeHours: row.office_hours,
     academicYear: row.academic_year,
+    logoUrl: row.logo_url || '',
+    admissionBannerEnabled: row.admission_banner_enabled === 1 || row.admission_banner_enabled === true,
+    admissionBannerText: row.admission_banner_text || '',
+    facebookUrl: row.facebook_url || '',
+    instagramUrl: row.instagram_url || '',
+    whatsappUrl: row.whatsapp_url || '',
   };
 }
 

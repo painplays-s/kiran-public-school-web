@@ -1,4 +1,4 @@
-import express from 'express';
+﻿import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { query, one } from '../db.js';
@@ -7,25 +7,12 @@ import { resources } from '../lib/resources.js';
 import { requireAuth, originGuard } from '../middleware/auth.js';
 import { upload } from '../middleware/upload.js';
 import { config } from '../config.js';
+import { getSettingsConfig, readSettings, writeSettings } from '../lib/settings.js';
 
 const router = express.Router();
 
 router.use(requireAuth);
 router.use(originGuard);
-
-const SETTINGS = {
-  school: {
-    table: 'school_info',
-    columns: [
-      'name', 'short_name', 'tagline', 'affiliation', 'established', 'domain',
-      'phone', 'alt_phone', 'email', 'address', 'office_hours', 'academic_year',
-    ],
-  },
-  principal: {
-    table: 'principal_message',
-    columns: ['quote', 'response', 'name', 'credential', 'image'],
-  },
-};
 
 router.get('/stats', async (_req, res, next) => {
   try {
@@ -62,9 +49,9 @@ router.get('/stats', async (_req, res, next) => {
 
 router.get('/settings/:key', async (req, res, next) => {
   try {
-    const settings = SETTINGS[req.params.key];
+    const settings = getSettingsConfig(req.params.key);
     if (!settings) return res.status(404).json({ error: 'Unknown settings group.' });
-    const row = await one(`SELECT * FROM \`${settings.table}\` WHERE id = 1`);
+    const row = await readSettings(req.params.key);
     return res.json({ data: row || {} });
   } catch (err) {
     return next(err);
@@ -73,36 +60,10 @@ router.get('/settings/:key', async (req, res, next) => {
 
 router.put('/settings/:key', async (req, res, next) => {
   try {
-    const settings = SETTINGS[req.params.key];
+    const settings = getSettingsConfig(req.params.key);
     if (!settings) return res.status(404).json({ error: 'Unknown settings group.' });
-
-    const payload = {};
-    for (const column of settings.columns) {
-      if (Object.prototype.hasOwnProperty.call(req.body || {}, column)) {
-        const value = req.body[column];
-        payload[column] = value === null || value === undefined ? '' : String(value);
-      }
-    }
-    if (!Object.keys(payload).length) {
-      return res.status(400).json({ error: 'No fields supplied.' });
-    }
-
-    const existing = await one(`SELECT id FROM \`${settings.table}\` WHERE id = 1`);
-    if (existing) {
-      const keys = Object.keys(payload);
-      const setSql = keys.map((k) => `\`${k}\` = ?`).join(', ');
-      await query(`UPDATE \`${settings.table}\` SET ${setSql} WHERE id = 1`, keys.map((k) => payload[k]));
-    } else {
-      const keys = ['id', ...Object.keys(payload)];
-      const placeholders = keys.map(() => '?').join(', ');
-      await query(
-        `INSERT INTO \`${settings.table}\` (${keys.map((k) => `\`${k}\``).join(', ')}) VALUES (${placeholders})`,
-        [1, ...Object.values(payload)],
-      );
-    }
-
-    const row = await one(`SELECT * FROM \`${settings.table}\` WHERE id = 1`);
-    return res.json({ data: row });
+    const row = await writeSettings(req.params.key, req.body || {});
+    return res.json({ data: row || {} });
   } catch (err) {
     return next(err);
   }
