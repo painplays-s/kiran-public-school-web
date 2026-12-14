@@ -1,5 +1,5 @@
 import { one, query } from '../db.js';
-import { toBoolean } from '../lib/format.js';
+import { toBool } from '../lib/format.js';
 
 const SETTINGS = {
   school: {
@@ -38,7 +38,7 @@ export async function writeSettings(key, body = {}) {
     if (!Object.prototype.hasOwnProperty.call(body, column)) continue;
     const value = body[column];
     if (settings.booleans.includes(column)) {
-      payload[column] = toBoolean(value, true) ? 1 : 0;
+      payload[column] = toBool(value) ? 1 : 0;
     } else {
       payload[column] = value === null || value === undefined ? '' : String(value);
     }
