@@ -2,7 +2,7 @@ export const SCHOOL_INFO = {
   name: "Kiran Public School",
   shortName: "Kiran Public School",
   tagline: "Nurturing Curious Minds, Building Principled Leaders",
-  affiliation: "Affiliated to CBSE, New Delhi • Affiliation No. 2730894",
+  affiliation: "A Co-Educational Senior Secondary School",
   established: "1998",
   domain: "https://kiran-public-school-web.pages.dev",
   phone: "Available on request",
@@ -15,21 +15,21 @@ export const SCHOOL_INFO = {
 
 export const ROUTE_SEO_CONFIG: Record<string, { title: string; description: string; keywords: string; ogType: string }> = {
   '/': {
-    title: "Kiran Public School | CBSE Senior Secondary School",
-    description: "Kiran Public School offers holistic CBSE education from Pre-Primary to Class XII with modern STEM labs, smart classrooms, and Admissions Open for 2026–27.",
-    keywords: "CBSE school, best school, admissions 2026–27, Kiran Public School",
+    title: "Kiran Public School | Senior Secondary School",
+    description: "Kiran Public School offers holistic education from Pre-Primary to Class XII with modern STEM labs, smart classrooms, and Admissions Open for 2026–27.",
+    keywords: "best school, admissions 2026–27, Kiran Public School",
     ogType: "website"
   },
   '/about': {
     title: "About Us | Heritage, Vision & Leadership | Kiran Public School",
     description: "Discover Kiran Public School's 28-year legacy of academic excellence, Principal's message, vision & mission, and experienced faculty.",
-    keywords: "about Kiran Public School, principal message, school vision mission, CBSE faculty",
+    keywords: "about Kiran Public School, principal message, school vision mission, school faculty",
     ogType: "article"
   },
   '/academics': {
     title: "Academics & Campus Facilities | Kiran Public School",
     description: "Explore our NEP-aligned curriculum from Foundational Years to Senior Secondary (Science, Commerce, Humanities), STEM labs, digital library, and sports complex.",
-    keywords: "CBSE curriculum, science labs, smart classrooms, school library, school sports",
+    keywords: "school curriculum, science labs, smart classrooms, school library, school sports",
     ogType: "article"
   },
   '/admissions': {
@@ -41,7 +41,7 @@ export const ROUTE_SEO_CONFIG: Record<string, { title: string; description: stri
   '/notices': {
     title: "Notices, Circulars & Exam Schedules | Kiran Public School",
     description: "Official school circulars, examination timetables, holiday announcements, and parent notifications for Academic Session 2026–27.",
-    keywords: "school notices, CBSE exam date sheet, school circulars, holiday list",
+    keywords: "school notices, exam date sheet, school circulars, holiday list",
     ogType: "website"
   },
   '/gallery': {

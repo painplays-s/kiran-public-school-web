@@ -13,7 +13,7 @@ export default function AboutPage() {
             28 Years of Shaping Scholars & Responsible Citizens
           </h1>
           <p className="text-slate-600 text-base sm:text-lg mt-4 leading-relaxed">
-            Founded in {SCHOOL_INFO.established} by the Kiran Educational Trust, our institution has grown into one of the region’s premier CBSE Senior Secondary schools, serving over 1,850 students.
+            Founded in {SCHOOL_INFO.established} by the Kiran Educational Trust, our institution has grown into one of the region’s premier Senior Secondary schools, serving over 1,850 students.
           </p>
         </div>
 
@@ -31,7 +31,7 @@ export default function AboutPage() {
             <ul className="space-y-2.5 text-sm sm:text-base text-slate-600">
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                <span>Deliver experiential, competency-based CBSE education aligned with NEP 2020.</span>
+                <span>Deliver experiential, competency-based education aligned with NEP 2020.</span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
@@ -69,7 +69,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               { label: 'Qualified Educators', value: '95+', sub: 'Post-graduates & B.Ed. certified' },
-              { label: 'Average Experience', value: '11 Yrs', sub: 'Continuous CBSE training' },
+              { label: 'Average Experience', value: '11 Yrs', sub: 'Continuous teacher training' },
               { label: 'Student Clubs', value: '18', sub: 'Robotics, Eco, Debate, Music' },
               { label: 'Alumni Network', value: '4,200+', sub: 'Placed in IITs, NITs, AIIMS & global universities' }
             ].map((stat, i) => (

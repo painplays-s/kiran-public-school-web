@@ -47,7 +47,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 3,
     title: "Senior Secondary Chemistry & Physics Labs",
     category: "Labs",
-    caption: "CBSE-compliant modern laboratories with individual workstations and safety fume hoods.",
+    caption: "Modern, standards-compliant laboratories with individual workstations and safety fume hoods.",
     image: "/images/gallery-lab.svg",
     tag: "Pure Sciences"
   },

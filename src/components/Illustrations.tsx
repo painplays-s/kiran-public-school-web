@@ -120,7 +120,7 @@ export const CampusHeroIllustration = () => (
       <rect width="235" height="58" rx="12" fill="#0F172A" opacity="0.94" />
       <circle cx="28" cy="29" r="14" fill="#D97706" />
       <text x="52" y="25" fill="#F8FAFC" fontSize="12" fontWeight="700" fontFamily="sans-serif">
-        100% CBSE Board Results
+        100% Board Results
       </text>
       <text x="52" y="42" fill="#94A3B8" fontSize="10.5" fontFamily="sans-serif">
         Smart Campus • Holistic Excellence

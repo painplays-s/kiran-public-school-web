@@ -24,7 +24,7 @@ export const NOTICES_DATA: NoticeItem[] = [
     category: "Exams",
     date: "Nov 25, 2026",
     isNew: true,
-    summary: "Comprehensive schedule and CBSE pattern instructions for the First Pre-Board Assessment commencing December 14, 2026.",
+    summary: "Comprehensive schedule and standard examination pattern instructions for the First Pre-Board Assessment commencing December 14, 2026.",
     body: "The First Pre-Board Examinations for Classes X and XII will commence from Monday, December 14, 2026. Reporting time at the examination hall is 8:30 AM sharp. Students must carry their school identity cards and transparent stationery pouches. Practical assessments will follow immediately after theory papers."
   },
   {

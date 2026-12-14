@@ -34,6 +34,6 @@ export const CAMPUS_PILLARS: { icon: LucideIcon; title: string; desc: string }[]
 
 export const HOME_STATS = [
   { value: "28+ Yrs", label: "Educational Legacy" },
-  { value: "100%", label: "CBSE Board Pass Rate" },
+  { value: "100%", label: "Board Pass Rate" },
   { value: "1 : 22", label: "Teacher-Student Ratio" }
 ];

@@ -62,7 +62,7 @@ export const Navbar = ({ currentRoute }: NavbarProps) => {
                 {SCHOOL_INFO.shortName}
               </span>
               <span className="block text-[11px] font-medium text-slate-500 tracking-wide uppercase">
-                Est. {SCHOOL_INFO.established} • CBSE Senior Secondary
+                Est. {SCHOOL_INFO.established} • Senior Secondary
               </span>
             </div>
           </RouteLink>
@@ -75,11 +75,10 @@ export const Navbar = ({ currentRoute }: NavbarProps) => {
                   key={link.path}
                   to={link.path}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-900 focus-visible:ring-offset-2 ${
-                    isActive
-                      ? 'bg-blue-50 text-blue-900 shadow-2xs'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80'
-                  }`}
+                  className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-900 focus-visible:ring-offset-2 ${isActive
+                    ? 'bg-blue-50 text-blue-900 shadow-2xs'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80'
+                    }`}
                 >
                   {link.label}
                 </RouteLink>
@@ -114,11 +113,10 @@ export const Navbar = ({ currentRoute }: NavbarProps) => {
                   to={link.path}
                   onClick={() => setMobileMenuOpen(false)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-900 ${
-                    isActive
-                      ? 'bg-blue-900 text-white'
-                      : 'text-slate-700 hover:bg-slate-100'
-                  }`}
+                  className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-900 ${isActive
+                    ? 'bg-blue-900 text-white'
+                    : 'text-slate-700 hover:bg-slate-100'
+                    }`}
                 >
                   <span>{link.label}</span>
                   <ChevronRight className="w-4 h-4 opacity-70" />
@@ -167,7 +165,7 @@ export const Footer = () => (
             </div>
             <div>
               <h3 className="text-white font-extrabold text-base">{SCHOOL_INFO.name}</h3>
-              <p className="text-xs text-slate-400">Est. {SCHOOL_INFO.established} • CBSE Affiliated</p>
+              <p className="text-xs text-slate-400">Est. {SCHOOL_INFO.established} • Senior Secondary</p>
             </div>
           </div>
           <p className="text-sm text-slate-400 leading-relaxed">
@@ -226,8 +224,9 @@ export const Footer = () => (
         <p>© {new Date().getFullYear()} {SCHOOL_INFO.name}. All rights reserved.</p>
         <p>{SCHOOL_INFO.affiliation}</p>
         <div className="w-full flex flex-col items-center justify-center text-center gap-1">
-          <p className="text-center">Created and maintained by Somendra Sarkar</p>
+          <p className="text-center">Created and maintained by BinaryVision Codeworks</p>
           <p className="text-center">Contact: 9365042121</p>
+          <p className="text-center">Email: <a href="mailto:owner.binaryvision@gmail.com">owner.binaryvision@gmail.com</a></p>
         </div>
       </div>
     </div>

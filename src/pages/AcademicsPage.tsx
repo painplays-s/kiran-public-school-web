@@ -37,7 +37,7 @@ export default function AcademicsPage() {
             },
             {
               stage: 'Senior Secondary (Classes IX – XII)',
-              badge: 'CBSE Board Streams',
+              badge: 'Academic Streams',
               desc: 'Focused academic tracks in Science (PCM/PCB), Commerce (with Applied Math/IP), and Humanities with career counseling.',
               highlights: ['JEE / NEET / CUET Guidance', 'Dedicated Research Labs', '1-on-1 Academic Mentoring']
             }
@@ -69,7 +69,7 @@ export default function AcademicsPage() {
           <h2 className="text-2xl font-extrabold text-slate-900 mb-6">Campus Infrastructure & Facilities</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { icon: FlaskConical, title: 'Composite & Senior Science Labs', text: 'Separate Physics, Chemistry, Biology, and Biotechnology laboratories adhering to CBSE safety norms.' },
+              { icon: FlaskConical, title: 'Composite & Senior Science Labs', text: 'Separate Physics, Chemistry, Biology, and Biotechnology laboratories adhering to modern safety norms.' },
               { icon: Library, title: 'Automated Digital Library', text: '18,000+ books, NCERT archives, encyclopedias, and quiet reading zones for senior students.' },
               { icon: Monitor, title: 'Computer & AI Innovation Hub', text: '60 high-speed workstations with fiber internet, coding suites, and 3D prototyping tools.' },
               { icon: Trophy, title: 'Multi-Sport Complex', text: '400m athletics track, football field, basketball & volleyball courts, and indoor table tennis.' },
