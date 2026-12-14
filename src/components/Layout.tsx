@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import {
   GraduationCap,
@@ -29,22 +29,35 @@ const navLinks = [
 
 export const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [logoFailed, setLogoFailed] = useState(false);
   const location = useLocation();
   const currentRoute = location.pathname;
   const { data } = useSiteData();
   const { schoolInfo } = data;
+  const showBanner = schoolInfo.admissionBannerEnabled && !!schoolInfo.admissionBannerText?.trim();
+  const logoUrl = (schoolInfo.logoUrl || '').trim();
+
+  useEffect(() => {
+    setLogoFailed(false);
+  }, [logoUrl]);
 
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
       <div className="bg-slate-900 text-slate-200 text-xs py-2 px-4">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 text-amber-400 font-semibold">
-              <Sparkles className="w-3.5 h-3.5" />
-              Admissions Open {schoolInfo.academicYear}
-            </span>
-            <span className="hidden sm:inline text-slate-500">|</span>
-            <span className="hidden sm:inline text-slate-300">{schoolInfo.affiliation}</span>
+          <div className="flex items-center gap-3 min-w-0">
+            {showBanner ? (
+              <>
+                <span className="inline-flex items-center gap-1.5 text-amber-400 font-semibold">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  {schoolInfo.admissionBannerText}
+                </span>
+                <span className="hidden sm:inline text-slate-500">|</span>
+                <span className="hidden sm:inline text-slate-300 truncate">{schoolInfo.affiliation}</span>
+              </>
+            ) : (
+              <span className="text-slate-300 truncate">{schoolInfo.affiliation}</span>
+            )}
           </div>
         </div>
       </div>
@@ -55,9 +68,18 @@ export const Navbar = () => {
             to="/"
             className="flex items-center gap-3 text-left group cursor-pointer rounded-xl focus-visible:ring-2 focus-visible:ring-blue-900 focus-visible:ring-offset-2"
           >
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-900 to-slate-900 flex items-center justify-center text-amber-400 shadow-md group-hover:scale-105 transition-transform">
-              <GraduationCap className="w-6 h-6" />
-            </div>
+            {logoUrl && !logoFailed ? (
+              <img
+                src={logoUrl}
+                alt={schoolInfo.shortName || schoolInfo.name || 'School logo'}
+                className="w-11 h-11 rounded-xl object-contain bg-white border border-slate-200 shadow-sm group-hover:scale-105 transition-transform"
+                onError={() => setLogoFailed(true)}
+              />
+            ) : (
+              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-900 to-slate-900 flex items-center justify-center text-amber-400 shadow-md group-hover:scale-105 transition-transform">
+                <GraduationCap className="w-6 h-6" />
+              </div>
+            )}
             <div>
               <span className="block text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-tight">
                 {schoolInfo.shortName}
@@ -182,7 +204,7 @@ export const NoticeTicker = () => {
             Latest Notice
           </span>
           <p className="text-xs sm:text-sm text-blue-100 truncate font-medium">
-            {latest.title} ? <span className="text-amber-300">{latest.date}</span>
+            {latest.title} – <span className="text-amber-300">{latest.date}</span>
           </p>
         </div>
         <RouteLink
@@ -207,9 +229,18 @@ export const Footer = () => {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-10 justify-items-center text-center">
           <div className="space-y-4 flex flex-col items-center text-center">
             <div className="flex items-center justify-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-900 flex items-center justify-center text-amber-400">
-                <GraduationCap className="w-6 h-6" />
-              </div>
+              {schoolInfo.logoUrl ? (
+                <img
+                  src={schoolInfo.logoUrl}
+                  alt={schoolInfo.shortName || schoolInfo.name || 'School logo'}
+                  className="w-10 h-10 rounded-xl object-contain bg-white p-1"
+                  loading="lazy"
+                />
+              ) : (
+                <div className="w-10 h-10 rounded-xl bg-blue-900 flex items-center justify-center text-amber-400">
+                  <GraduationCap className="w-6 h-6" />
+                </div>
+              )}
               <div>
                 <h3 className="text-white font-extrabold text-base">{schoolInfo.name}</h3>
                 <p className="text-xs text-slate-400">Est. {schoolInfo.established} • Senior Secondary</p>
@@ -264,6 +295,14 @@ export const Footer = () => {
                 <span>{schoolInfo.officeHours}</span>
               </li>
             </ul>
+            {(schoolInfo.facebookUrl || schoolInfo.instagramUrl || schoolInfo.whatsappUrl) && (
+              <div className="mt-5">
+                <p className="text-white font-bold text-sm uppercase tracking-wider mb-3">Connect</p>
+                <div className="flex justify-center">
+                  <SocialIconLinks schoolInfo={schoolInfo} variant="dark" />
+                </div>
+              </div>
+            )}
           </div>
         </div>
 
