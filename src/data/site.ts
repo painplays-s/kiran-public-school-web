@@ -1,4 +1,4 @@
-﻿export const SCHOOL_INFO = {
+export const SCHOOL_INFO = {
   name: "Kiran Public School",
   shortName: "Kiran Public School",
   tagline: "Nurturing Curious Minds, Building Principled Leaders",

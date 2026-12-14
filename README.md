@@ -1,4 +1,4 @@
-﻿# Kiran Public School Website
+# Kiran Public School Website
 
 Full-stack website for Kiran Public School (Mirza) â€” a React + TypeScript + Vite
 single-page app served by an Express API with a MySQL database and a private

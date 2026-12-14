@@ -1,4 +1,4 @@
-﻿import { query, one, pool } from '../db.js';
+import { query, one, pool } from '../db.js';
 import { config } from '../config.js';
 
 const SCHOOL_INFO = {

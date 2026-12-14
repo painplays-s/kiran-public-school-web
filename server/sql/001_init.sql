@@ -1,4 +1,4 @@
-﻿-- Kiran Public School — initial schema (MySQL 8, utf8mb4)
+-- Kiran Public School — initial schema (MySQL 8, utf8mb4)
 -- Safe to run multiple times (CREATE TABLE IF NOT EXISTS).
 
 SET NAMES utf8mb4;

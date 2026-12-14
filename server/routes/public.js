@@ -1,4 +1,4 @@
-﻿import express from 'express';
+import express from 'express';
 import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
 import { query, one } from '../db.js';

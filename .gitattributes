@@ -1,0 +1,19 @@
+# UTF-8 (no BOM) by default to avoid cross-device issues (PowerShell 5.1 adds BOM with "UTF8")
+* text=auto eol=lf working-tree-encoding=UTF-8
+
+# Keep Windows scripts readable locally if needed
+*.ps1 text eol=crlf working-tree-encoding=UTF-8
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.eot binary

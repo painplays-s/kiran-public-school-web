@@ -1,4 +1,4 @@
-﻿import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ExternalLink, Loader2, Save } from 'lucide-react';
 import { adminApi } from '../lib/api';

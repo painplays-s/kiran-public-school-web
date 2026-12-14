@@ -1,4 +1,4 @@
-﻿import type { SchoolInfo } from '../types';
+import type { SchoolInfo } from '../types';
 
 type SocialKind = 'facebook' | 'instagram' | 'whatsapp';
 

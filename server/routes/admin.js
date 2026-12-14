@@ -1,4 +1,4 @@
-﻿import express from 'express';
+import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { query, one } from '../db.js';

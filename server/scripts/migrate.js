@@ -1,9 +1,13 @@
-﻿import fs from 'node:fs';
+import fs from 'node:fs';
 import path from 'node:path';
 import mysql from 'mysql2/promise';
 import { config } from '../config.js';
 
 const initFile = path.join(config.sqlDir, '001_init.sql');
+
+function stripBom(text) {
+  return text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
+}
 
 async function ensureColumn(conn, table, column, definition) {
   const [rows] = await conn.query(
@@ -25,7 +29,7 @@ async function main() {
     process.exit(1);
   }
 
-  const sql = fs.readFileSync(initFile, 'utf8');
+  const sql = stripBom(fs.readFileSync(initFile, 'utf8'));
   const conn = await mysql.createConnection({
     host: config.db.host,
     port: config.db.port,
@@ -47,7 +51,7 @@ async function main() {
       conn,
       'school_info',
       'admission_banner_text',
-      "VARCHAR(160) NOT NULL DEFAULT 'Admissions Open 2026–27'",
+      "VARCHAR(160) NOT NULL DEFAULT 'Admissions Open 2026?27'",
     );
     await ensureColumn(conn, 'school_info', 'facebook_url', "VARCHAR(500) NOT NULL DEFAULT ''");
     await ensureColumn(conn, 'school_info', 'instagram_url', "VARCHAR(500) NOT NULL DEFAULT ''");

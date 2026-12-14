@@ -1,4 +1,4 @@
-﻿export interface SchoolInfo {
+export interface SchoolInfo {
   name: string;
   shortName: string;
   tagline: string;

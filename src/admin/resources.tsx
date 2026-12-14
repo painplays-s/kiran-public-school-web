@@ -1,4 +1,4 @@
-﻿import type { FieldConfig, FilterConfig, ResourceConfig, SelectOption } from './types';
+import type { FieldConfig, FilterConfig, ResourceConfig, SelectOption } from './types';
 import { ICON_OPTIONS } from '../lib/icons';
 
 const BOOLEAN_FILTER = (label = 'Status'): FilterConfig => ({

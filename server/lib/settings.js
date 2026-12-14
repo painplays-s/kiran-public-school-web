@@ -1,4 +1,4 @@
-﻿import { one, query } from '../db.js';
+import { one, query } from '../db.js';
 import { toBoolean } from '../lib/format.js';
 
 const SETTINGS = {
