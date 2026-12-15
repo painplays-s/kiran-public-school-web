@@ -76,6 +76,7 @@ function PublicLayout() {
         )}
       </main>
       {!showSkeleton && !showError && <Footer />}
+      {!showSkeleton && !showError && <FloatingSocialLinksGate />}
     </div>
   );
 }
