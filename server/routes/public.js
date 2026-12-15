@@ -59,6 +59,7 @@ function mapSchool(row) {
 router.get('/health', (_req, res) => res.json({ ok: true }));
 
 router.get('/bootstrap', async (_req, res, next) => {
+  res.set('Cache-Control', 'no-store, private');
   try {
     const [
       schoolRow,

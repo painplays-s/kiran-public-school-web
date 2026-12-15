@@ -18,6 +18,7 @@ export async function request<T = unknown>(path: string, options: RequestInit = 
 
   const response = await fetch(path, {
     credentials: 'include',
+    cache: 'no-store',
     ...options,
     headers,
   });

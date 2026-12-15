@@ -84,6 +84,7 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
+    setLoading(true);
     try {
       const remote = await fetchBootstrap();
       if (remote && remote.schoolInfo) {
@@ -97,8 +98,7 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
       }
       setError(null);
     } catch {
-      // Keep bundled fallback content so the public site always renders.
-      setError('Live content is temporarily unavailable ? showing the last published version.');
+      setError('Live content is temporarily unavailable. Please try again.');
     } finally {
       setLoading(false);
     }

@@ -1,7 +1,9 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import { AlertCircle, RefreshCw } from 'lucide-react';
 import { Navbar, Footer, NoticeTicker, SeoHeadManager } from './components/Layout';
 import { FloatingSocialLinks } from './components/SocialLinks';
+import PublicPageSkeleton from './components/PublicPageSkeleton';
 import { useSiteData } from './context/SiteDataContext';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
@@ -33,6 +35,10 @@ function ScrollManager() {
 }
 
 function PublicLayout() {
+  const { loading, hasLiveData, error, refresh } = useSiteData();
+  const showSkeleton = loading && !hasLiveData;
+  const showError = !loading && !hasLiveData && !!error;
+
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-900 font-sans antialiased selection:bg-amber-200 selection:text-slate-900">
       <a
@@ -42,14 +48,42 @@ function PublicLayout() {
         Skip to content
       </a>
       <SeoHeadManager />
-      <Navbar />
-      <NoticeTicker />
+      {!showSkeleton && !showError && <Navbar />}
+      {!showSkeleton && !showError && <NoticeTicker />}
       <main id="main-content" className="flex-1">
-        <Outlet />
+        {showSkeleton ? (
+          <PublicPageSkeleton />
+        ) : showError ? (
+          <div className="min-h-[60vh] flex items-center justify-center px-4 py-16 bg-slate-50">
+            <div className="max-w-md w-full text-center bg-white border border-slate-200 rounded-2xl p-8 shadow-sm">
+              <AlertCircle className="w-10 h-10 text-amber-500 mx-auto mb-4" />
+              <h1 className="text-xl font-extrabold text-slate-900">Unable to load content</h1>
+              <p className="text-sm text-slate-600 mt-2">
+                The latest site content could not be loaded right now. Please check your connection and try again.
+              </p>
+              <button
+                type="button"
+                onClick={refresh}
+                className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-900 text-white text-sm font-bold hover:bg-blue-800 transition"
+              >
+                <RefreshCw className="w-4 h-4" />
+                Retry
+              </button>
+            </div>
+          </div>
+        ) : (
+          <Outlet />
+        )}
       </main>
-      <Footer />
+      {!showSkeleton && !showError && <Footer />}
     </div>
   );
+}
+
+function FloatingSocialLinksGate() {
+  const { data, hasLiveData } = useSiteData();
+  if (!hasLiveData) return null;
+  return <FloatingSocialLinks schoolInfo={data.schoolInfo} />;
 }
 
 export default function App() {
