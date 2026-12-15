@@ -1,4 +1,5 @@
-import { Award, ArrowRight, Bell } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Award, ArrowRight, Bell, ChevronLeft, ChevronRight } from 'lucide-react';
 import RouteLink from '../components/RouteLink';
 import { useSiteData } from '../context/SiteDataContext';
 import { getIcon } from '../lib/icons';
@@ -6,7 +7,27 @@ import { CampusHeroIllustration } from '../components/Illustrations';
 
 export default function HomePage() {
   const { data } = useSiteData();
-  const { schoolInfo, notices, campusPillars, homeStats, principal } = data;
+  const { schoolInfo, notices, campusPillars, homeStats, principal, galleryItems } = data;
+  const slides = useMemo(() => galleryItems.filter((item) => item.image?.trim()), [galleryItems]);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    setActiveSlide((current) => (slides.length === 0 ? 0 : Math.min(current, slides.length - 1)));
+  }, [slides.length]);
+
+  useEffect(() => {
+    if (paused || slides.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % slides.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [paused, slides.length]);
+
+  const goToSlide = (index: number) => {
+    if (slides.length === 0) return;
+    setActiveSlide((index + slides.length) % slides.length);
+  };
 
   return (
     <div>
@@ -42,12 +63,12 @@ export default function HomePage() {
                   Admission Enquiry
                   <ArrowRight className="w-4 h-4" />
                 </RouteLink>
-                <RouteLink
+                {/* <RouteLink
                   to="/academics"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 font-bold text-sm border border-slate-300 transition cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-900 focus-visible:ring-offset-2"
                 >
                   Explore Academics
-                </RouteLink>
+                </RouteLink> */}
               </div>
               <div className="pt-4 grid grid-cols-3 gap-4 border-t border-slate-200/80">
                 {homeStats.map((stat, i) => (
@@ -59,7 +80,77 @@ export default function HomePage() {
               </div>
             </div>
             <div className="lg:col-span-6">
-              <CampusHeroIllustration />
+              {slides.length === 0 ? (
+                <CampusHeroIllustration />
+              ) : (
+                <div
+                  className="relative w-full aspect-[4/3] sm:aspect-[640/460] overflow-hidden rounded-2xl shadow-xl border border-slate-200/80 bg-slate-100"
+                  onMouseEnter={() => setPaused(true)}
+                  onMouseLeave={() => setPaused(false)}
+                  onFocusCapture={() => setPaused(true)}
+                  onBlurCapture={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPaused(false);
+                  }}
+                  aria-roledescription="carousel"
+                  aria-label="Campus gallery slideshow"
+                >
+                  {slides.map((slide, index) => (
+                    <div
+                      key={slide.id}
+                      className={`absolute inset-0 transition-opacity duration-700 ${index === activeSlide ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+                      aria-hidden={index !== activeSlide}
+                    >
+                      <img
+                        src={slide.image}
+                        alt={slide.title || 'Campus gallery image'}
+                        className="w-full h-full object-cover"
+                        loading={index === 0 ? 'eager' : 'lazy'}
+                        draggable={false}
+                      />
+                    </div>
+                  ))}
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-transparent p-4 sm:p-5 pt-16">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                      {slides[activeSlide]?.category || 'Gallery'}
+                    </p>
+                    <p className="text-sm sm:text-base font-bold text-white mt-0.5 line-clamp-2">
+                      {slides[activeSlide]?.title || 'Campus life at Kiran Public School'}
+                    </p>
+                  </div>
+                  {slides.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => goToSlide(activeSlide - 1)}
+                        className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-slate-800 shadow-md hover:bg-white transition focus-visible:ring-2 focus-visible:ring-blue-900 focus-visible:ring-offset-2"
+                        aria-label="Previous slide"
+                      >
+                        <ChevronLeft className="w-5 h-5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => goToSlide(activeSlide + 1)}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-slate-800 shadow-md hover:bg-white transition focus-visible:ring-2 focus-visible:ring-blue-900 focus-visible:ring-offset-2"
+                        aria-label="Next slide"
+                      >
+                        <ChevronRight className="w-5 h-5" />
+                      </button>
+                      <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 flex items-center gap-1.5">
+                        {slides.map((slide, index) => (
+                          <button
+                            key={slide.id}
+                            type="button"
+                            onClick={() => goToSlide(index)}
+                            className={`h-2.5 rounded-full transition-all focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 ${index === activeSlide ? 'w-6 bg-amber-400' : 'w-2.5 bg-white/70 hover:bg-white'}`}
+                            aria-label={`Go to slide ${index + 1}`}
+                            aria-current={index === activeSlide ? 'true' : undefined}
+                          />
+                        ))}
+                      </div>
+                    </>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         </div>
